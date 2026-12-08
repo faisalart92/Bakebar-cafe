@@ -9,6 +9,36 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     try {
       $pdo=new PDO("mysql:host=$host;dbname=$name;charset=utf8mb4",$user,$pass,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
       $pdo->exec("CREATE TABLE IF NOT EXISTS products(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(150) NOT NULL,category VARCHAR(40) NOT NULL,description TEXT,price DECIMAL(10,2) NOT NULL,image VARCHAR(255),active TINYINT(1) DEFAULT 1,sort_order INT DEFAULT 0,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+      if ((int)$pdo->query("SELECT COUNT(*) FROM products")->fetchColumn() === 0) {
+        $seed = [
+          ['Bakebar Special - 2 Pound','Cakes','Signature celebration cake',3500],
+          ['Brownie - 2 Pound','Cakes','Rich chocolate brownie cake',3000],
+          ['Kids Variety - 2 Pound','Cakes','Colourful cake for little celebrations',2500],
+          ['Simple - 2 Pound','Cakes','Classic fresh cream cake',2200],
+          ['Bakebar Special - 1 Pound','Cakes','Signature celebration cake',1800],
+          ['Brownie - 1 Pound','Cakes','Rich chocolate brownie cake',1500],
+          ['Simple - 1 Pound','Cakes','Classic fresh cream cake',1200],
+          ['Simple - Half Pound','Cakes','Classic fresh cream cake',800],
+          ['Lotus & 3 Milk','Pastries','Lotus and three-milk pastry',400],
+          ['Mousse','Pastries','Light and creamy mousse pastry',280],
+          ['Brownie','Pastries','Chocolate brownie pastry',260],
+          ['Variety Pastry & Cupcake','Pastries','Assorted pastry and cupcake',200],
+          ['Cream Roll','Pastries','Fresh cream roll',200],
+          ['Cream Puff','Pastries','Light cream-filled puff',260],
+          ['Sunday Cup','Pastries','Layered dessert cup',500],
+          ['Rasgulla','Sweets','Traditional sweet',1400],
+          ['Gulab Jamun','Sweets','Traditional sweet',1400],
+          ['Simple Barfi','Sweets','Traditional barfi',1400],
+          ['Special Barfi','Sweets','Special barfi selection',1600],
+          ['Gajir Halwa','Sweets','Traditional halwa',1600],
+          ['Special Halawajaat','Sweets','Special halwa selection',2000],
+          ['Special Panjeeri','Sweets','Special panjeeri',3200],
+          ['Special Baklawa','Sweets','Baklawa selection',3000],
+          ['Special Masosa','Sweets','Special masosa',2000]
+        ];
+        $insert = $pdo->prepare("INSERT INTO products(name,category,description,price) VALUES(?,?,?,?)");
+        foreach ($seed as $item) $insert->execute($item);
+      }
       $pdo->exec("CREATE TABLE IF NOT EXISTS admins(id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(80) UNIQUE NOT NULL,password_hash VARCHAR(255) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
       $st=$pdo->prepare("INSERT INTO admins(username,password_hash) VALUES(?,?) ON DUPLICATE KEY UPDATE password_hash=VALUES(password_hash)");
       $st->execute([$admin,password_hash($apass,PASSWORD_DEFAULT)]);
