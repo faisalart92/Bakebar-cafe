@@ -24,5 +24,25 @@ $wa = '923339970005';
 <?php foreach ($items as $p): ?><article class="product" data-category="<?=htmlspecialchars($p['category'], ENT_QUOTES)?>"><div class="product-img"><img src="<?=htmlspecialchars($p['image'] ?: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80', ENT_QUOTES)?>" alt="<?=htmlspecialchars($p['name'], ENT_QUOTES)?>"></div><div class="product-info"><span><?=htmlspecialchars($p['category'])?></span><h3><?=htmlspecialchars($p['name'])?></h3><p><?=htmlspecialchars($p['description'])?></p><div class="product-bottom"><b>Rs. <?=number_format((float)$p['price'])?></b><a target="_blank" href="https://wa.me/<?=$wa?>?text=<?=rawurlencode('Assalam o Alaikum, I want to order '.$p['name'])?>">Order ↗</a></div></div></article><?php endforeach; ?>
 <?php if (!$items): ?><div class="empty"><div>✧</div><h3>Our menu is being prepared</h3><p>Please message us on WhatsApp for today's selection.</p><a class="btn" href="https://wa.me/<?=$wa?>" target="_blank">Ask for Menu ↗</a></div><?php endif; ?>
 </div></section>
+
+<div class="ad-slot" style="max-width:100%;overflow:hidden;margin:28px auto;text-align:center;padding:12px 0" aria-label="Advertisement">
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/11206f39e5991d4483ed7ac55187c424"></script>
+  <div id="container-11206f39e5991d4483ed7ac55187c424"></div>
+</div>
 <section class="contact" id="contact"><div><p class="eyebrow">LET'S MAKE IT SWEET</p><h2>We'd love to<br><em>hear from you.</em></h2></div><div class="contact-details"><p>Have a question or a special request? Get in touch and let's make it happen.</p><a href="https://wa.me/<?=$wa?>" target="_blank">WhatsApp · 0333 9970005 ↗</a></div></section></main>
-<footer><a class="brand" href="#"><span class="brand-mark">B</span><span>BAKEBAR <small>CAFE</small></span></a><span>© <?=date('Y')?> Bakebar Cafe. Made with love.</span><a href="admin/login.php">Admin</a></footer><a class="whatsapp" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank" aria-label="Chat on WhatsApp">☏</a><script src="assets/app.js"></script></body></html>
+
+<div class="ad-slot" style="max-width:100%;overflow:hidden;margin:24px auto;text-align:center;padding:12px 0" aria-label="Advertisement">
+  <script>
+    atOptions = {
+      'key' : '47cc57309d3077021f508b35b37d3fb7',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bauval.org/22/47cc57309d3077021f508b35b37d3fb7"></script>
+</div>
+<footer><a class="brand" href="#"><span class="brand-mark">B</span><span>BAKEBAR <small>CAFE</small></span></a><span>© <?=date('Y')?> Bakebar Cafe. Made with love.</span><a href="admin/login.php">Admin</a></footer><a class="whatsapp" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank" aria-label="Chat on WhatsApp">☏</a><script src="assets/app.js"></script>
+<script data-cfasync="false" src="https://bauval.org/14/873bfbc76cc426c2b45d357b54fce186"></script>
+</body></html>
