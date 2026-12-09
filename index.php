@@ -4,14 +4,13 @@ $items = [];
 $categories = [];
 try {
   $pdo = db();
-  $pdo->exec("CREATE TABLE IF NOT EXISTS categories (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(60) NOT NULL UNIQUE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-  $pdo->exec("INSERT IGNORE INTO categories(name) SELECT DISTINCT category FROM products WHERE category <> ''");
-  $categories = $pdo->query('SELECT name FROM categories ORDER BY name')->fetchAll(PDO::FETCH_COLUMN);
   $items = $pdo->query("SELECT id,name,category,description,price,image FROM products WHERE active=1 ORDER BY sort_order,id DESC")->fetchAll();
+  try {
+    $categories = $pdo->query('SELECT name FROM categories ORDER BY name')->fetchAll(PDO::FETCH_COLUMN);
+  } catch (Throwable $categoryError) {
+    // Older installations without the categories table can still display product categories.
+    $categories = $pdo->query("SELECT DISTINCT category FROM products WHERE category <> '' ORDER BY category")->fetchAll(PDO::FETCH_COLUMN);
+  }
 } catch (Throwable $e) { $items = []; $categories = []; }
 $wa = '923339970005';
 ?>
