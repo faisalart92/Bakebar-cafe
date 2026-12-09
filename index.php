@@ -14,7 +14,7 @@ try {
 } catch (Throwable $e) { $items = []; $categories = []; }
 $wa = '923339970005';
 ?>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Fresh cakes, pastries and sweets from Bakebar Cafe."><title>Bakebar Cafe | Freshly Made Happiness</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Fresh cakes, pastries and sweets from Bakebar Cafe."><title>Bakebar Cafe | Freshly Made Happiness</title><link rel="stylesheet" href="assets/style.css?v=20261210"><style>.brand-logo{display:block!important;width:38px!important;height:38px!important;max-width:38px!important;max-height:38px!important;flex:0 0 38px!important;object-fit:contain!important;border-radius:50%}footer .brand-logo{width:38px!important;height:38px!important;flex-basis:38px!important}@media(max-width:480px){.brand-logo{width:38px!important;height:38px!important;flex-basis:38px!important}}</style></head><body>
 <header class="top"><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo"><span>BAKEBAR <small>CAFE</small></span></a><nav><a href="#menu">Menu</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp ↗</a></header>
 <main>
 <section class="menu-section" id="menu"><div class="section-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h2>Our <em>Menu</em></h2></div><p>Freshly made for you.</p></div>
