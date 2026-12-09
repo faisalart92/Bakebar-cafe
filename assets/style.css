@@ -59,3 +59,8 @@ html,body{
 .brand-logo{width:48px;height:48px;object-fit:contain;display:block;flex:0 0 48px;border-radius:50%;}
 footer .brand-logo{width:42px;height:42px;flex-basis:42px;}
 @media(max-width:480px){.brand-logo{width:42px;height:42px;flex-basis:42px;}}
+
+/* Match the original B brand-mark size exactly */
+.brand-logo{width:38px;height:38px;flex:0 0 38px;object-fit:contain;display:block;border-radius:50%;}
+footer .brand-logo{width:38px;height:38px;flex-basis:38px;}
+@media(max-width:480px){.brand-logo{width:38px;height:38px;flex-basis:38px;}}
