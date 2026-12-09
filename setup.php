@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (is_file(__DIR__ . '/config.local.php')) {
+  http_response_code(403);
+  exit('Setup is locked because this website is already installed. Delete setup.php from your hosting.');
+}
 $error=''; $done=false;
 if ($_SERVER['REQUEST_METHOD']==='POST') {
   $host=trim($_POST['db_host']??''); $name=trim($_POST['db_name']??''); $user=trim($_POST['db_user']??''); $pass=$_POST['db_pass']??'';
