@@ -26,3 +26,30 @@
   white-space:nowrap;
   scroll-snap-align:start;
 }
+
+
+/* Final mobile category swipe fix: homepage markup uses .filters */
+html,body{
+  max-width:100%;
+  width:100%;
+  overflow-x:hidden;
+}
+.filters{
+  display:flex;
+  flex-wrap:nowrap;
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:0 16px 8px;
+  gap:10px;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+.filters::-webkit-scrollbar{display:none}
+.filters .filter{
+  flex:0 0 auto;
+  white-space:nowrap;
+}
