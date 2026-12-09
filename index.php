@@ -15,7 +15,7 @@ try {
 $wa = '923339970005';
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Fresh cakes, pastries and sweets from Bakebar Cafe."><title>Bakebar Cafe | Freshly Made Happiness</title><link rel="stylesheet" href="assets/style.css"></head><body>
-<header class="top"><a class="brand" href="#"><span class="brand-mark">B</span><span>BAKEBAR <small>CAFE</small></span></a><nav><a href="#menu">Menu</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp ↗</a></header>
+<header class="top"><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo"><span>BAKEBAR <small>CAFE</small></span></a><nav><a href="#menu">Menu</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp ↗</a></header>
 <main>
 <section class="menu-section" id="menu"><div class="section-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h2>Our <em>Menu</em></h2></div><p>Freshly made for you.</p></div>
 <div class="filters"><button class="filter active" data-filter="all">All treats</button><?php foreach ($categories as $category): ?><button class="filter" data-filter="<?=htmlspecialchars($category, ENT_QUOTES)?>"><?=htmlspecialchars($category)?></button><?php endforeach; ?></div>
@@ -42,6 +42,6 @@ $wa = '923339970005';
   </script>
   <script data-cfasync="false" src="https://bauval.org/22/47cc57309d3077021f508b35b37d3fb7"></script>
 </div>
-<footer><a class="brand" href="#"><span class="brand-mark">B</span><span>BAKEBAR <small>CAFE</small></span></a><span>© <?=date('Y')?> Bakebar Cafe. Made with love.</span><a href="admin/login.php">Admin</a></footer><a class="whatsapp" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank" aria-label="Chat on WhatsApp">☏</a><script src="assets/app.js"></script>
+<footer><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo"><span>BAKEBAR <small>CAFE</small></span></a><span>© <?=date('Y')?> Bakebar Cafe. Made with love.</span><a href="admin/login.php">Admin</a></footer><a class="whatsapp" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank" aria-label="Chat on WhatsApp">☏</a><script src="assets/app.js"></script>
 <script data-cfasync="false" src="https://bauval.org/14/873bfbc76cc426c2b45d357b54fce186"></script>
 </body></html>
