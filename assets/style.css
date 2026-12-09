@@ -53,3 +53,9 @@ html,body{
   flex:0 0 auto;
   white-space:nowrap;
 }
+
+
+/* Bakebar Cafe brand logo */
+.brand-logo{width:48px;height:48px;object-fit:contain;display:block;flex:0 0 48px;border-radius:50%;}
+footer .brand-logo{width:42px;height:42px;flex-basis:42px;}
+@media(max-width:480px){.brand-logo{width:42px;height:42px;flex-basis:42px;}}
