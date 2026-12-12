@@ -128,6 +128,8 @@ $products = $pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll();
 <?php if ($msg): ?><p class="success"><?=htmlspecialchars($msg)?></p><?php endif; ?>
 <?php if ($error): ?><p class="error"><?=htmlspecialchars($error)?></p><?php endif; ?>
 
+<section class="admin-card slide-admin-link"><h2>Homepage menu slider</h2><p class="muted">Upload, hide, remove and arrange the menu pictures shown at the top of your website.</p><a class="btn" href="slides.php">Manage Slider Pictures ↗</a></section>
+
 <section class="admin-card"><h2>Manage categories</h2>
 <form method="post"><label>New category name<input name="category_name" maxlength="60" placeholder="e.g. Cookies, Bread, Donuts" required></label><button class="btn" name="category_add" value="1">＋ Add New Category</button></form>
 <?php if ($categories): ?><div class="table-scroll"><table><tr><th>Category</th><th>Rename</th><th>Action</th></tr>
