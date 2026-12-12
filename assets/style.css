@@ -142,3 +142,40 @@ footer{background:#fffefa;padding-top:23px;padding-bottom:23px}
   .contact h2{font-size:42px}
   footer{font-size:9px}
 }
+
+
+/* Premium responsive admin panel */
+.admin-bg{min-height:100vh;padding:30px 16px 55px;background:linear-gradient(135deg,#f8f2ea 0%,#f0e5d8 100%)}
+.admin-wrap{max-width:1120px;margin:18px auto;background:transparent;border:0;padding:0}
+.admin-head{padding:28px 32px;border:1px solid #eadfd3;border-radius:20px;background:linear-gradient(120deg,#fffefa,#f7eee4);box-shadow:0 14px 38px rgba(68,43,27,.07)}
+.admin-head h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.8px;margin:7px 0}
+.admin-head p:not(.eyebrow){margin:8px 0 0}
+.admin-head .text-link{padding:12px 17px;border:1px solid #e8dbcd;border-radius:999px;background:#fffefa;color:#65432f;font-weight:700}
+.admin-wrap>.admin-card{max-width:none;margin:18px 0;padding:26px 28px;border:1px solid #eadfd3;border-radius:18px;background:#fffefa;box-shadow:0 8px 28px rgba(68,43,27,.045)}
+.admin-wrap>.admin-card h2{font-size:25px;margin:0 0 15px;color:#4a3427}
+.admin-card form label{font-size:12px;font-weight:600;color:#67564b}
+.admin-card input,.admin-card select,.admin-card textarea{border-radius:10px;border-color:#e7dbcf;background:#fffefa;padding:13px 14px;outline:none;transition:border .2s,box-shadow .2s}
+.admin-card input:focus,.admin-card select:focus,.admin-card textarea:focus{border-color:#bd9461;box-shadow:0 0 0 3px rgba(189,148,97,.14)}
+.admin-card .btn{border:0;border-radius:999px;cursor:pointer;padding:12px 19px;font-weight:700;box-shadow:0 7px 18px rgba(83,54,36,.12)}
+.admin-card .btn:hover{transform:translateY(-1px)}
+.admin-card .muted{font-size:11px;color:#8a7a70;line-height:1.7}
+.admin-wrap table{border-collapse:separate;border-spacing:0;font-size:12px}
+.admin-wrap th{background:#f8f2ea;color:#735b49;font-weight:700}
+.admin-wrap th:first-child{border-radius:9px 0 0 9px}
+.admin-wrap th:last-child{border-radius:0 9px 9px 0}
+.admin-wrap td{background:#fffefa;color:#4b3a30}
+.admin-wrap tr:hover td{background:#fdf9f3}
+.admin-wrap td input{min-width:110px}
+.admin-wrap .danger{padding:7px 10px;border-radius:8px;background:#fff0ed;color:#a34234;font-weight:700}
+.admin-wrap .danger:hover{background:#f9ded8}
+.admin-wrap>.success,.admin-wrap>.error{border-radius:12px;padding:14px 17px}
+.admin-login-card{max-width:460px!important;margin:7vh auto!important;padding:38px!important;border-radius:22px!important;box-shadow:0 18px 55px rgba(68,43,27,.1)}
+.admin-login-card h1{font-size:39px!important}
+@media(max-width:650px){
+ .admin-bg{padding:14px 10px 40px}
+ .admin-wrap>.admin-card{padding:20px 15px}
+ .admin-head{padding:22px 19px;align-items:flex-start}
+ .admin-head h1{font-size:32px}
+ .admin-wrap table{min-width:590px}
+ .admin-login-card{margin:5vh auto!important;padding:26px 21px!important}
+}
