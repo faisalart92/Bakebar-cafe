@@ -71,3 +71,74 @@ footer .brand-logo{width:38px;height:38px;flex-basis:38px;}
 .tiktok-btn svg{width:27px;height:27px}
 .tiktok-btn:hover{transform:translateY(-3px);background:#252525}
 @media(max-width:480px){.tiktok-btn{right:22px;bottom:88px;width:54px;height:54px}}
+
+
+/* Premium Bakebar Cafe refinement */
+:root{
+  --ink:#2d211b;
+  --muted:#78685e;
+  --cream:#faf6f0;
+  --paper:#fffefa;
+  --brown:#65432f;
+  --gold:#bd9461;
+  --line:#e8dbcd;
+}
+body{background:var(--cream);line-height:1.55}
+.top{background:rgba(255,254,250,.96);backdrop-filter:blur(12px);box-shadow:0 5px 24px rgba(55,35,22,.045)}
+.brand{letter-spacing:2.2px}
+nav a{transition:color .2s}
+nav a:hover,.contact-details a:hover{color:var(--gold)}
+.nav-cta,.btn{border-radius:999px;box-shadow:0 8px 20px rgba(83,54,36,.13);transition:transform .2s,box-shadow .2s,background .2s}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 11px 24px rgba(83,54,36,.2);background:#4f3425}
+.menu-section{padding-top:76px;padding-bottom:96px}
+.section-head{margin-bottom:8px}
+.section-head h2{letter-spacing:-1.2px}
+.section-head>p{padding-bottom:8px}
+.filters{margin:28px 0 32px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter{border-radius:999px;padding:11px 20px;background:rgba(255,254,250,.72);transition:all .2s}
+.filter.active,.filter:hover{box-shadow:0 5px 14px rgba(83,54,36,.12)}
+.products{gap:25px}
+.product{overflow:hidden;border-radius:13px;background:var(--paper);box-shadow:0 8px 28px rgba(58,39,27,.045);transition:transform .25s,box-shadow .25s}
+.product:hover{transform:translateY(-5px);box-shadow:0 15px 34px rgba(58,39,27,.11)}
+.product-img{height:245px;background:#f0e7dc}
+.product-img img{display:block}
+.product-info{padding:22px}
+.product-info h3{letter-spacing:-.2px}
+.product-bottom{padding-top:17px}
+.product-bottom b{color:var(--brown);font-size:14px}
+.product-bottom a{padding:8px 13px;border:1px solid var(--line);border-radius:999px;transition:all .2s}
+.product-bottom a:hover{background:var(--brown);color:white;border-color:var(--brown)}
+.contact{background:#f1e8de;padding-top:76px;padding-bottom:76px}
+.contact h2{letter-spacing:-1px}
+.contact-details{background:rgba(255,254,250,.78);border:1px solid rgba(189,148,97,.22);border-radius:14px;padding:25px 27px;box-shadow:0 8px 24px rgba(58,39,27,.045)}
+.contact-details p{margin:0 0 15px}
+.contact-details p strong{display:inline-block;color:var(--brown);font:600 18px 'Playfair Display';margin-bottom:5px}
+.contact-details a{display:inline-flex;margin-top:5px;padding:10px 15px;border-radius:999px;background:var(--brown);color:#fff;transition:background .2s}
+.contact-details a:hover{background:#4f3425;color:#fff}
+footer{background:#fffefa;padding-top:23px;padding-bottom:23px}
+.whatsapp,.tiktok-btn{width:52px;height:52px;box-shadow:0 7px 22px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.whatsapp:hover,.tiktok-btn:hover{transform:translateY(-4px);box-shadow:0 11px 26px rgba(0,0,0,.22)}
+.whatsapp svg{width:27px;height:27px}
+.empty{border-radius:14px}
+@media(max-width:800px){
+  .menu-section{padding-top:52px;padding-bottom:65px}
+  .products{gap:16px}
+  .product{border-radius:11px}
+  .contact{padding:55px 6%}
+  .contact-details{margin-top:22px;padding:21px}
+}
+@media(max-width:480px){
+  .top{padding:13px 5%}
+  .nav-cta{border-radius:999px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .product-img{height:155px}
+  .product-info{padding:12px}
+  .product-info h3{font-size:17px;line-height:1.25}
+  .product-info p{font-size:10px;min-height:30px}
+  .product-bottom{gap:5px;align-items:center}
+  .product-bottom b{font-size:11px}
+  .product-bottom a{font-size:10px;padding:7px 9px}
+  .contact h2{font-size:42px}
+  footer{font-size:9px}
+}
