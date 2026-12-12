@@ -179,3 +179,6 @@ footer{background:#fffefa;padding-top:23px;padding-bottom:23px}
  .admin-wrap table{min-width:590px}
  .admin-login-card{margin:5vh auto!important;padding:26px 21px!important}
 }
+
+/* Menu slider administration */
+.slide-admin-link{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.slide-admin-link p{margin:0}.slide-admin-link .btn{white-space:nowrap}.slide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.slide-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fffefa}.slide-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#f0e8df}.slide-card-body{padding:14px}.slide-card-body label{display:block}.slide-card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.slide-card-actions button,.slide-card-actions a{font:600 12px 'DM Sans';padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--brown);cursor:pointer}.slide-card-actions .danger{background:#fff0ed;color:#a34234;border:0}.slide-upload{display:grid;grid-template-columns:1fr 1fr;gap:14px}.slide-upload label{display:block}.slide-upload .full{grid-column:1/-1}@media(max-width:600px){.slide-upload{grid-template-columns:1fr}.slide-upload .full{grid-column:auto}}
