@@ -28,7 +28,7 @@ $wa = '923339970005';
   <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/11206f39e5991d4483ed7ac55187c424"></script>
   <div id="container-11206f39e5991d4483ed7ac55187c424"></div>
 </div>
-<section class="contact" id="contact"><div><p class="eyebrow">LET'S MAKE IT SWEET</p><h2>We'd love to<br><em>hear from you.</em></h2></div><div class="contact-details"><p>Have a question or a special request? Get in touch and let's make it happen.</p><a href="https://wa.me/<?=$wa?>" target="_blank">WhatsApp · 0333 9970005 ↗</a></div></section></main>
+<section class="contact" id="contact"><div><p class="eyebrow">LET'S MAKE IT SWEET</p><h2>We'd love to<br><em>hear from you.</em></h2></div><div class="contact-details"><p>Have a question or a special request? Get in touch and let's make it happen.</p><p><strong>Our Location</strong><br>Near Meezan Bank, G.T. Road, Lalamusa, Pakistan.</p><a href="https://wa.me/<?=$wa?>" target="_blank">WhatsApp · 0333 9970005 ↗</a></div></section></main>
 
 <div class="ad-slot" style="max-width:100%;overflow:hidden;margin:24px auto;text-align:center;padding:12px 0" aria-label="Advertisement">
   <script>
