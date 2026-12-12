@@ -2,8 +2,10 @@
 require_once __DIR__ . '/config.php';
 $items = [];
 $categories = [];
+$slides = [];
 try {
   $pdo = db();
+  try { $slides = $pdo->query('SELECT image,alt_text FROM menu_slides WHERE active=1 ORDER BY sort_order ASC,id ASC')->fetchAll(); } catch (Throwable $slideError) { $slides = []; }
   $items = $pdo->query("SELECT id,name,category,description,price,image FROM products WHERE active=1 ORDER BY sort_order,id DESC")->fetchAll();
   try {
     $categories = $pdo->query('SELECT name FROM categories ORDER BY name')->fetchAll(PDO::FETCH_COLUMN);
@@ -31,24 +33,22 @@ $wa = '923339970005';
 </style></head><body>
 <header class="top"><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo"><span>BAKEBAR <small>CAFE</small></span></a><nav><a href="#menu">Menu</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp ↗</a></header>
 
+<?php if ($slides): ?>
 <section class="menu-slider" id="menuSlider" aria-label="Bakebar Cafe menu pictures">
   <div class="menu-slider-track" id="menuSliderTrack">
-    <a class="menu-slide" href="#menu" aria-label="Pizza menu"><img src="assets/menu-slides/menu-01.jpg" alt="Bakebar Cafe pizza menu" fetchpriority="high"></a>
-    <a class="menu-slide" href="#menu" aria-label="Fries, pasta and shawarma menu"><img src="assets/menu-slides/menu-02.jpg" alt="Bakebar Cafe fries, pasta and shawarma menu" loading="lazy"></a>
-    <a class="menu-slide" href="#menu" aria-label="Shake bar and hot beverages menu"><img src="assets/menu-slides/menu-03.jpg" alt="Bakebar Cafe shakes and hot beverages menu" loading="lazy"></a>
-    <a class="menu-slide" href="#menu" aria-label="Burgers and sandwiches menu"><img src="assets/menu-slides/menu-04.jpg" alt="Bakebar Cafe burgers and sandwiches menu" loading="lazy"></a>
-    <a class="menu-slide" href="#menu" aria-label="Special deals menu"><img src="assets/menu-slides/menu-05.jpg" alt="Bakebar Cafe special deals menu" loading="lazy"></a>
+    <?php foreach ($slides as $i => $slide): ?>
+      <a class="menu-slide" href="#menu" aria-label="<?=htmlspecialchars($slide['alt_text'] ?: 'Bakebar Cafe menu picture', ENT_QUOTES)?>">
+        <img src="<?=htmlspecialchars($slide['image'], ENT_QUOTES)?>" alt="<?=htmlspecialchars($slide['alt_text'] ?: 'Bakebar Cafe menu picture', ENT_QUOTES)?>" <?=$i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'?>>
+      </a>
+    <?php endforeach; ?>
   </div>
   <button class="menu-slider-arrow prev" type="button" aria-label="Previous picture" id="menuSlidePrev">‹</button>
   <button class="menu-slider-arrow next" type="button" aria-label="Next picture" id="menuSlideNext">›</button>
   <div class="menu-slider-dots" id="menuSliderDots" aria-label="Choose menu picture">
-    <button class="menu-slider-dot active" type="button" aria-label="Show picture 1"></button>
-    <button class="menu-slider-dot" type="button" aria-label="Show picture 2"></button>
-    <button class="menu-slider-dot" type="button" aria-label="Show picture 3"></button>
-    <button class="menu-slider-dot" type="button" aria-label="Show picture 4"></button>
-    <button class="menu-slider-dot" type="button" aria-label="Show picture 5"></button>
+    <?php foreach ($slides as $i => $slide): ?><button class="menu-slider-dot<?=$i===0?' active':''?>" type="button" aria-label="Show picture <?=$i+1?>"></button><?php endforeach; ?>
   </div>
 </section>
+<?php endif; ?>
 
 <main>
 <section class="menu-section" id="menu"><div class="section-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h2>Our <em>Menu</em></h2></div><p>Freshly made for you.</p></div>
