@@ -6,7 +6,7 @@ $slides = [];
 try {
   $pdo = db();
   try { $slides = $pdo->query('SELECT image,alt_text FROM menu_slides WHERE active=1 ORDER BY sort_order ASC,id ASC')->fetchAll(); } catch (Throwable $slideError) { $slides = []; }
-  $items = $pdo->query("SELECT id,name,category,description,price,image FROM products WHERE active=1 ORDER BY sort_order,id DESC")->fetchAll();
+  $items = $pdo->query("SELECT id,name,category,description,price,unit,image FROM products WHERE active=1 ORDER BY sort_order,id DESC")->fetchAll();
   try {
     $categories = $pdo->query('SELECT name FROM categories ORDER BY name')->fetchAll(PDO::FETCH_COLUMN);
   } catch (Throwable $categoryError) {
@@ -54,7 +54,7 @@ $wa = '923339970005';
 <section class="menu-section" id="menu"><div class="section-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h2>Our <em>Menu</em></h2></div><p>Freshly made for you.</p></div>
 <div class="filters"><button class="filter active" data-filter="all">All treats</button><?php foreach ($categories as $category): ?><button class="filter" data-filter="<?=htmlspecialchars($category, ENT_QUOTES)?>"><?=htmlspecialchars($category)?></button><?php endforeach; ?></div>
 <div class="products">
-<?php foreach ($items as $p): ?><article class="product" data-category="<?=htmlspecialchars($p['category'], ENT_QUOTES)?>"><div class="product-img"><img src="<?=htmlspecialchars($p['image'] ?: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80', ENT_QUOTES)?>" alt="<?=htmlspecialchars($p['name'], ENT_QUOTES)?>"></div><div class="product-info"><span><?=htmlspecialchars($p['category'])?></span><h3><?=htmlspecialchars($p['name'])?></h3><p><?=htmlspecialchars($p['description'])?></p><div class="product-bottom"><b>Rs. <?=number_format((float)$p['price'])?></b><a target="_blank" href="https://wa.me/<?=$wa?>?text=<?=rawurlencode('Assalam o Alaikum, I want to order '.$p['name'])?>">Order ↗</a></div></div></article><?php endforeach; ?>
+<?php foreach ($items as $p): ?><article class="product" data-category="<?=htmlspecialchars($p['category'], ENT_QUOTES)?>"><div class="product-img"><img src="<?=htmlspecialchars($p['image'] ?: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80', ENT_QUOTES)?>" alt="<?=htmlspecialchars($p['name'], ENT_QUOTES)?>"></div><div class="product-info"><span><?=htmlspecialchars($p['category'])?></span><h3><?=htmlspecialchars($p['name'])?></h3><p><?=htmlspecialchars($p['description'])?></p><div class="product-bottom"><b>Rs. <?=number_format((float)$p['price'])?> <small><?=($p['unit'] ?? '')==='per_kg'?' / KG':(($p['unit'] ?? '')==='cake_size'?' / '.(preg_match('/(Half Pound|1 Pound|2 Pound)/i',$p['name'],$m)?$m[0]:'Cake'):' / Piece')?></small></b><a target="_blank" href="https://wa.me/<?=$wa?>?text=<?=rawurlencode('Assalam o Alaikum, I want to order '.$p['name'].(($p['unit'] ?? '')==='per_kg'?' - 1 KG':(($p['unit'] ?? '')==='per_piece'?' - 1 Piece':'')))?>">Order ↗</a></div></div></article><?php endforeach; ?>
 <?php if (!$items): ?><div class="empty"><div>✧</div><h3>Our menu is being prepared</h3><p>Please message us on WhatsApp for today's selection.</p><a class="btn" href="https://wa.me/<?=$wa?>" target="_blank">Ask for Menu ↗</a></div><?php endif; ?>
 </div></section>
 
