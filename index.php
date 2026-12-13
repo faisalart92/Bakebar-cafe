@@ -34,7 +34,7 @@ $wa = '923339970005';
 @media(max-width:600px){.menu-slider{width:100%;margin:12px auto 22px;border-radius:0}.menu-slide{aspect-ratio:4/5}.menu-slide img{object-fit:contain}.menu-slider-arrow{width:34px;height:34px;font-size:20px}.menu-slider-arrow.prev{left:9px}.menu-slider-arrow.next{right:9px}.menu-slider-dots{bottom:9px}}
 @media(prefers-reduced-motion:reduce){.menu-slider-track{transition:none}}
 </style></head><body>
-<header class="top"><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo"><span>BAKEBAR <small>CAFE</small></span></a><nav><a href="#menu">Menu</a><a href="cakes.php">Cakes</a><a href="sweets.php">Sweets</a><a href="pastries.php">Pastries</a><a href="biscuits.php">Biscuits</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp ↗</a></header>
+<header class="top"><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo"><span>BAKEBAR <small>CAFE</small></span></a><nav><a href="#menu">Menu</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp ↗</a></header>
 
 <?php if ($slides): ?>
 <section class="menu-slider" id="menuSlider" aria-label="Bakebar Cafe menu pictures">
