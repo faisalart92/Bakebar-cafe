@@ -86,6 +86,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $cat = trim($_POST['category'] ?? '');
         $desc = trim($_POST['description'] ?? '');
         $price = (float)($_POST['price'] ?? 0);
+        $unit = $_POST['unit'] ?? 'per_piece';
+        if (!in_array($unit, ['cake_size','per_kg','per_piece'], true)) $unit = 'per_piece';
         $image = trim($_POST['image'] ?? '');
         $active = isset($_POST['active']) ? 1 : 0;
         $st = $pdo->prepare('SELECT COUNT(*) FROM categories WHERE name=?');
@@ -109,11 +111,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             if (!$error) {
                 if ($id) {
-                    $st = $pdo->prepare('UPDATE products SET name=?,category=?,description=?,price=?,image=?,active=? WHERE id=?');
-                    $st->execute([$name, $cat, $desc, $price, $image, $active, $id]);
+                    $st = $pdo->prepare('UPDATE products SET name=?,category=?,description=?,price=?,unit=?,image=?,active=? WHERE id=?');
+                    $st->execute([$name, $cat, $desc, $price, $unit, $image, $active, $id]);
                 } else {
-                    $st = $pdo->prepare('INSERT INTO products(name,category,description,price,image,active) VALUES(?,?,?,?,?,?)');
-                    $st->execute([$name, $cat, $desc, $price, $image, $active]);
+                    $st = $pdo->prepare('INSERT INTO products(name,category,description,price,unit,image,active) VALUES(?,?,?,?,?,?,?)');
+                    $st->execute([$name, $cat, $desc, $price, $unit, $image, $active]);
                 }
                 $msg = 'Menu saved.';
             }
@@ -151,13 +153,18 @@ $products = $pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll();
 <label>Category<select name="category" required><?php foreach ($categories as $c): ?><option value="<?=htmlspecialchars($c['name'])?>" <?=($c['name'] === ($edit['category'] ?? ($categories[0]['name'] ?? ''))) ? 'selected' : ''?>><?=htmlspecialchars($c['name'])?></option><?php endforeach; ?></select></label>
 <label>Description<textarea name="description"><?=htmlspecialchars($edit['description'] ?? '')?></textarea></label>
 <label>Price (PKR)<input type="number" name="price" min="0" step="1" required value="<?=htmlspecialchars($edit['price'] ?? '')?>"></label>
+<label>Price type<select name="unit" required>
+<option value="cake_size" <?=($edit['unit'] ?? '')==='cake_size'?'selected':''?>>Cake size (mention pound in product name)</option>
+<option value="per_kg" <?=($edit['unit'] ?? '')==='per_kg'?'selected':''?>>Per KG</option>
+<option value="per_piece" <?=($edit['unit'] ?? '')==='per_piece'?'selected':''?>>Per Piece</option>
+</select></label>
 <label>Image URL (optional)<input name="image" value="<?=htmlspecialchars($edit['image'] ?? '')?>"></label>
 <label>Or upload image (JPG/PNG/WEBP, max 3MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
 <label class="check"><input type="checkbox" name="active" <?=!isset($edit['active']) || $edit['active'] ? 'checked' : ''?>> Show on website</label>
 <button class="btn">Save product</button> <?php if ($edit): ?><a class="text-link" href="index.php">Cancel edit</a><?php endif; ?>
 </form></section>
 
-<section class="admin-card"><h2>Products (<?=count($products)?>)</h2><div class="table-scroll"><table><tr><th>Product</th><th>Category</th><th>Price</th><th>Actions</th></tr>
-<?php foreach ($products as $p): ?><tr><td><?=htmlspecialchars($p['name'])?></td><td><?=htmlspecialchars($p['category'])?></td><td>Rs. <?=number_format((float)$p['price'])?></td><td><a href="?edit=<?=$p['id']?>">Edit</a> · <form class="inline" method="post" onsubmit="return confirm('Delete this product?')"><button class="danger" name="delete" value="<?=$p['id']?>">Delete</button></form></td></tr><?php endforeach; ?>
+<section class="admin-card"><h2>Products (<?=count($products)?>)</h2><div class="table-scroll"><table><tr><th>Product</th><th>Category</th><th>Price</th><th>Rate</th><th>Actions</th></tr>
+<?php foreach ($products as $p): ?><tr><td><?=htmlspecialchars($p['name'])?></td><td><?=htmlspecialchars($p['category'])?></td><td>Rs. <?=number_format((float)$p['price'])?></td><td><?=($p['unit'] ?? '')==='per_kg'?'Per KG':(($p['unit'] ?? '')==='cake_size'?'Cake size':'Per Piece')?></td><td><a href="?edit=<?=$p['id']?>">Edit</a> · <form class="inline" method="post" onsubmit="return confirm('Delete this product?')"><button class="danger" name="delete" value="<?=$p['id']?>">Delete</button></form></td></tr><?php endforeach; ?>
 </table></div></section>
 <a class="text-link" href="../index.php">← View website</a></main></body></html>
