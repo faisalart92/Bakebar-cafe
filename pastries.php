@@ -1,0 +1,1 @@
+<?php $category = 'Pastries'; require __DIR__ . '/category-page.php';
