@@ -69,7 +69,7 @@ $slides = $pdo->query('SELECT * FROM menu_slides ORDER BY sort_order ASC,id ASC'
 <nav class="admin-quick-links"><a href="index.php">Dashboard</a><a href="products.php">Products</a><a href="categories.php">Categories</a><a href="slides.php">Slider</a></nav>
 <?php if ($msg): ?><p class="success"><?=htmlspecialchars($msg)?></p><?php endif; ?>
 <?php if ($error): ?><p class="error"><?=htmlspecialchars($error)?></p><?php endif; ?>
-<section class="admin-card"><h2>＋ Add slider picture</h2><p class="muted">Recommended: use your menu poster images. JPG, PNG or WEBP, maximum 5MB each.</p>
+<section class="admin-card" id="add-slide"><h2>＋ Add slider picture</h2><p class="muted">Recommended: use your menu poster images. JPG, PNG or WEBP, maximum 5MB each.</p>
 <form method="post" enctype="multipart/form-data" class="slide-upload"><input type="hidden" name="csrf" value="<?=htmlspecialchars($csrf)?>">
 <label class="full">Choose picture<input type="file" name="slide_image" accept="image/jpeg,image/png,image/webp" required></label>
 <label class="full">Picture title<input name="alt_text" maxlength="180" placeholder="e.g. Pizza Menu" required></label>
