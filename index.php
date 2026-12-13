@@ -5,6 +5,9 @@ $categories = [];
 $slides = [];
 try {
   $pdo = db();
+  $unitCols = $pdo->query("SHOW COLUMNS FROM products LIKE 'unit'")->fetchAll();
+  if (!$unitCols) $pdo->exec("ALTER TABLE products ADD unit VARCHAR(20) NOT NULL DEFAULT 'per_piece'");
+  $pdo->exec("UPDATE products SET unit=CASE WHEN category='Cakes' THEN 'cake_size' WHEN category IN ('Sweets','Biscuits') THEN 'per_kg' ELSE 'per_piece' END WHERE unit='per_piece' AND category IN ('Cakes','Sweets','Biscuits')");
   try { $slides = $pdo->query('SELECT image,alt_text FROM menu_slides WHERE active=1 ORDER BY sort_order ASC,id ASC')->fetchAll(); } catch (Throwable $slideError) { $slides = []; }
   $items = $pdo->query("SELECT id,name,category,description,price,unit,image FROM products WHERE active=1 ORDER BY sort_order,id DESC")->fetchAll();
   try {
