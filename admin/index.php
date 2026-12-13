@@ -130,16 +130,29 @@ if (isset($_GET['edit'])) {
     $edit = $st->fetch();
 }
 $products = $pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll();
+$totalProducts = count($products);
+$activeProducts = count(array_filter($products, fn($p) => (int)$p['active'] === 1));
+$hiddenProducts = $totalProducts - $activeProducts;
+$totalCategories = count($categories);
 ?><!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bakebar Admin</title><link rel="stylesheet" href="../assets/style.css"></head>
 <body class="admin-bg"><main class="admin-wrap">
 <header class="admin-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h1>Menu dashboard</h1><p>Signed in as <?=htmlspecialchars($_SESSION['admin_name'])?></p></div><a class="text-link" href="logout.php">Log out ↗</a></header>
+<section class="admin-stats">
+  <article class="admin-stat"><span>Total products</span><strong><?=number_format($totalProducts)?></strong><small>All menu items</small></article>
+  <article class="admin-stat"><span>Visible products</span><strong><?=number_format($activeProducts)?></strong><small>Shown on website</small></article>
+  <article class="admin-stat"><span>Hidden products</span><strong><?=number_format($hiddenProducts)?></strong><small>Not shown to customers</small></article>
+  <article class="admin-stat"><span>Categories</span><strong><?=number_format($totalCategories)?></strong><small>Menu sections</small></article>
+</section>
+<nav class="admin-quick-links" aria-label="Admin shortcuts">
+  <a href="#products">Manage products</a><a href="#categories">Manage categories</a><a href="slides.php">Homepage slider</a><a href="../index.php">View website</a>
+</nav>
 <?php if ($msg): ?><p class="success"><?=htmlspecialchars($msg)?></p><?php endif; ?>
 <?php if ($error): ?><p class="error"><?=htmlspecialchars($error)?></p><?php endif; ?>
 
 <section class="admin-card slide-admin-link"><h2>Homepage menu slider</h2><p class="muted">Upload, hide, remove and arrange the menu pictures shown at the top of your website.</p><a class="btn" href="slides.php">Manage Slider Pictures ↗</a></section>
 
-<section class="admin-card"><h2>Manage categories</h2>
+<section class="admin-card" id="categories"><h2>Manage categories</h2>
 <form method="post"><label>New category name<input name="category_name" maxlength="60" placeholder="e.g. Cookies, Bread, Donuts" required></label><button class="btn" name="category_add" value="1">＋ Add New Category</button></form>
 <?php if ($categories): ?><div class="table-scroll"><table><tr><th>Category</th><th>Rename</th><th>Action</th></tr>
 <?php foreach ($categories as $c): ?><tr><td><?=htmlspecialchars($c['name'])?></td><td><form method="post" class="inline"><input type="hidden" name="category_id" value="<?=$c['id']?>"><input name="category_name" value="<?=htmlspecialchars($c['name'])?>" maxlength="60" required><button class="btn" name="category_rename" value="1">Rename</button></form></td><td><form method="post" class="inline" onsubmit="return confirm('Delete this category? It must have no products.')"><button class="danger" name="category_delete" value="<?=$c['id']?>">Delete</button></form></td></tr><?php endforeach; ?>
@@ -164,7 +177,25 @@ $products = $pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll();
 <button class="btn">Save product</button> <?php if ($edit): ?><a class="text-link" href="index.php">Cancel edit</a><?php endif; ?>
 </form></section>
 
-<section class="admin-card"><h2>Products (<?=count($products)?>)</h2><div class="table-scroll"><table><tr><th>Product</th><th>Category</th><th>Price</th><th>Rate</th><th>Actions</th></tr>
-<?php foreach ($products as $p): ?><tr><td><?=htmlspecialchars($p['name'])?></td><td><?=htmlspecialchars($p['category'])?></td><td>Rs. <?=number_format((float)$p['price'])?></td><td><?=($p['unit'] ?? '')==='per_kg'?'Per KG':(($p['unit'] ?? '')==='cake_size'?'Cake size':'Per Piece')?></td><td><a href="?edit=<?=$p['id']?>">Edit</a> · <form class="inline" method="post" onsubmit="return confirm('Delete this product?')"><button class="danger" name="delete" value="<?=$p['id']?>">Delete</button></form></td></tr><?php endforeach; ?>
-</table></div></section>
-<a class="text-link" href="../index.php">← View website</a></main></body></html>
+<section class="admin-card" id="products"><div class="admin-section-title"><div><h2>Products (<?=count($products)?>)</h2><p class="muted">Search, filter and quickly edit your menu items.</p></div><a class="btn" href="#product-form">＋ Add product</a></div>
+<div class="admin-filters"><input id="productSearch" type="search" placeholder="Search product name or description..." aria-label="Search products"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><?php foreach ($categories as $c): ?><option value="<?=htmlspecialchars($c['name'],ENT_QUOTES)?>"><?=htmlspecialchars($c['name'])?></option><?php endforeach; ?></select><select id="statusFilter" aria-label="Filter by visibility"><option value="">All status</option><option value="1">Visible</option><option value="0">Hidden</option></select><span id="productResultCount"><?=count($products)?> items</span></div>
+<div class="table-scroll"><table id="productsTable"><tr><th>Product</th><th>Category</th><th>Price</th><th>Rate</th><th>Actions</th></tr>
+<?php foreach ($products as $p): ?><tr data-search="<?=htmlspecialchars(mb_strtolower($p['name'] . ' ' . $p['description']),ENT_QUOTES)?>" data-category="<?=htmlspecialchars($p['category'],ENT_QUOTES)?>" data-active="<?=((int)$p['active']===1)?'1':'0'?>"><td><?=htmlspecialchars($p['name'])?></td><td><?=htmlspecialchars($p['category'])?></td><td>Rs. <?=number_format((float)$p['price'])?></td><td><?=($p['unit'] ?? '')==='per_kg'?'Per KG':(($p['unit'] ?? '')==='cake_size'?'Cake size':'Per Piece')?></td><td><a href="?edit=<?=$p['id']?>">Edit</a> · <form class="inline" method="post" onsubmit="return confirm('Delete this product?')"><button class="danger" name="delete" value="<?=$p['id']?>">Delete</button></form></td></tr><?php endforeach; ?>
+</table></div><p class="admin-no-results" id="noProductResults" hidden>No products match your search.</p></section>
+<a class="text-link" href="../index.php">← View website</a></main>
+<script>
+(function(){
+ const search=document.getElementById('productSearch'), category=document.getElementById('categoryFilter'), status=document.getElementById('statusFilter');
+ const rows=Array.from(document.querySelectorAll('#productsTable tr[data-search]'));
+ const count=document.getElementById('productResultCount'), empty=document.getElementById('noProductResults');
+ function filterRows(){
+   const q=search.value.trim().toLowerCase(), cat=category.value, state=status.value; let shown=0;
+   rows.forEach(row=>{
+     const visible=(row.dataset.search||'').includes(q)&&(!cat||row.dataset.category===cat)&&(!state||row.dataset.active===state);
+     row.hidden=!visible; if(visible) shown++;
+   });
+   count.textContent=shown+' of '+rows.length+' items'; empty.hidden=shown!==0;
+ }
+ [search,category,status].forEach(el=>el.addEventListener(el===search?'input':'change',filterRows));
+})();
+</script></body></html>
