@@ -3,6 +3,13 @@ session_start();
 if (empty($_SESSION['admin_id'])) { header('Location: login.php'); exit; }
 require_once __DIR__ . '/../config.php';
 $pdo = db();
+$cols = $pdo->query("SHOW COLUMNS FROM products LIKE 'unit'")->fetchAll();
+if (!$cols) $pdo->exec("ALTER TABLE products ADD unit VARCHAR(20) NOT NULL DEFAULT 'per_piece'");
+$pdo->exec("UPDATE products SET unit=CASE WHEN category='Cakes' THEN 'cake_size' WHEN category IN ('Sweets','Biscuits') THEN 'per_kg' ELSE 'per_piece' END WHERE unit='per_piece' AND category IN ('Cakes','Sweets','Biscuits')");
+$pdo->exec("INSERT IGNORE INTO categories(name) VALUES('Biscuits')");
+$st = $pdo->prepare("SELECT COUNT(*) FROM products WHERE category='Biscuits'");
+$st->execute();
+if ((int)$st->fetchColumn() === 0) { $st=$pdo->prepare("INSERT INTO products(name,category,description,price,unit,active) VALUES(?,?,?,?,?,1)"); $st->execute(['Assorted Biscuits','Biscuits','Fresh assorted biscuits. Price per kilogram.',2800,'per_kg']); }
 $msg = '';
 $error = '';
 
