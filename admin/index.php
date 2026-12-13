@@ -160,7 +160,7 @@ $totalCategories = count($categories);
 <p class="muted">You can add your own categories. A category can only be deleted after all its products have been moved or deleted.</p>
 </section>
 
-<section class="admin-card"><h2><?=$edit ? 'Edit product' : 'Add a product'?></h2>
+<section class="admin-card" id="product-form"><h2><?=$edit ? 'Edit product' : 'Add a product'?></h2>
 <form method="post" enctype="multipart/form-data"><input type="hidden" name="id" value="<?=htmlspecialchars($edit['id'] ?? '')?>">
 <label>Product name<input name="name" required value="<?=htmlspecialchars($edit['name'] ?? '')?>"></label>
 <label>Category<select name="category" required><?php foreach ($categories as $c): ?><option value="<?=htmlspecialchars($c['name'])?>" <?=($c['name'] === ($edit['category'] ?? ($categories[0]['name'] ?? ''))) ? 'selected' : ''?>><?=htmlspecialchars($c['name'])?></option><?php endforeach; ?></select></label>
