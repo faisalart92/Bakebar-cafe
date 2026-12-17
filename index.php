@@ -33,6 +33,36 @@ $wa = '923339970005';
 .menu-slider-dot.active{width:23px;background:#fff}
 @media(max-width:600px){.menu-slider{width:100%;margin:12px auto 22px;border-radius:0}.menu-slide{aspect-ratio:4/5}.menu-slide img{object-fit:contain}.menu-slider-arrow{width:34px;height:34px;font-size:20px}.menu-slider-arrow.prev{left:9px}.menu-slider-arrow.next{right:9px}.menu-slider-dots{bottom:9px}}
 @media(prefers-reduced-motion:reduce){.menu-slider-track{transition:none}}
+/* Multi-item cart and WhatsApp checkout */
+.product-bottom .add-to-cart{border:0;border-radius:999px;background:#5c3828;color:#fff;padding:10px 15px;font-weight:700;font-size:13px;cursor:pointer}
+.product-bottom .add-to-cart:hover,.bakebar-send-order:hover{background:#3f271d}
+.bakebar-cart-launch{position:fixed;z-index:30;left:18px;bottom:20px}
+.bakebar-cart-launch button{border:0;border-radius:999px;background:#24170f;color:#fff;padding:13px 19px;box-shadow:0 8px 25px #0003;font-weight:800;font-size:14px}
+#cartCount{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:5px;border-radius:50%;background:#e5b66c;color:#24170f}
+.bakebar-cart-overlay{display:none;position:fixed;inset:0;z-index:1000;background:#120c09a8;padding:16px;align-items:center;justify-content:center}
+.bakebar-cart-overlay.open{display:flex}
+.bakebar-cart-panel{width:min(540px,100%);max-height:min(92vh,850px);overflow:auto;background:#fffaf4;color:#2a1b13;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0005}
+.bakebar-cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.bakebar-cart-head h2{margin:0;font-size:28px}
+.bakebar-cart-head .eyebrow{margin:0 0 4px}
+#closeBakebarCart{border:0;background:#f0e5d9;border-radius:50%;width:38px;height:38px;font-size:26px;cursor:pointer}
+.bakebar-cart-items{display:grid;gap:10px}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid #eadfd4}
+.cart-line strong{display:block}
+.cart-line small{color:#806d5e}
+.cart-line-actions{display:flex;align-items:center;gap:7px}
+.cart-line-actions button{border:0;border-radius:8px;background:#eee1d4;padding:5px 10px;font-size:17px}
+.cart-line-actions .remove-cart-item{font-size:12px;background:transparent;color:#a13d2c}
+.cart-empty{color:#806d5e;text-align:center;padding:18px 5px}
+.bakebar-cart-total{display:flex;justify-content:space-between;border-top:2px solid #d9c4ae;padding:16px 0;margin-top:12px;font-size:18px}
+.bakebar-cart-total strong{font-size:21px}
+.bakebar-checkout{display:grid;gap:11px}
+.bakebar-checkout label{display:grid;gap:5px;font-size:13px;font-weight:700}
+.bakebar-checkout input,.bakebar-checkout textarea{width:100%;box-sizing:border-box;border:1px solid #dfd0c2;border-radius:10px;background:#fff;padding:11px 12px;font:inherit;font-weight:400;color:#2a1b13}
+.bakebar-send-order{border:0;border-radius:12px;background:#237b48;color:#fff;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
+.cart-help{margin:0;text-align:center;font-size:12px;color:#806d5e}
+body.cart-open{overflow:hidden}
+@media(max-width:600px){.bakebar-cart-launch{left:12px;bottom:14px}.bakebar-cart-panel{padding:17px;border-radius:16px}.bakebar-cart-overlay{padding:8px}.product-bottom .add-to-cart{padding:9px 11px}}
 </style></head><body>
 <header class="top"><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo"><span>BAKEBAR <small>CAFE</small></span></a><nav><a href="#menu">Menu</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp ↗</a></header>
 
@@ -57,9 +87,27 @@ $wa = '923339970005';
 <section class="menu-section" id="menu"><div class="section-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h2>Our <em>Menu</em></h2></div><p>Freshly made for you.</p></div>
 <div class="filters"><button class="filter active" data-filter="all">All treats</button><?php foreach ($categories as $category): ?><button class="filter" data-filter="<?=htmlspecialchars($category, ENT_QUOTES)?>"><?=htmlspecialchars($category)?></button><?php endforeach; ?></div>
 <div class="products">
-<?php foreach ($items as $p): ?><article class="product" data-category="<?=htmlspecialchars($p['category'], ENT_QUOTES)?>"><div class="product-img"><img src="<?=htmlspecialchars($p['image'] ?: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80', ENT_QUOTES)?>" alt="<?=htmlspecialchars($p['name'], ENT_QUOTES)?>"></div><div class="product-info"><span><?=htmlspecialchars($p['category'])?></span><h3><?=htmlspecialchars($p['name'])?></h3><p><?=htmlspecialchars($p['description'])?></p><div class="product-bottom"><b>Rs. <?=number_format((float)$p['price'])?> <small><?=($p['unit'] ?? '')==='per_kg'?' / KG':(($p['unit'] ?? '')==='cake_size'?' / '.(preg_match('/(Half Pound|1 Pound|2 Pound)/i',$p['name'],$m)?$m[0]:'Cake'):' / Piece')?></small></b><a target="_blank" href="https://wa.me/<?=$wa?>?text=<?=rawurlencode('Assalam o Alaikum, I want to order '.$p['name'].(($p['unit'] ?? '')==='per_kg'?' - 1 KG':(($p['unit'] ?? '')==='per_piece'?' - 1 Piece':'')))?>">Order ↗</a></div></div></article><?php endforeach; ?>
+<?php foreach ($items as $p): ?><article class="product" data-category="<?=htmlspecialchars($p['category'], ENT_QUOTES)?>" data-product-id="<?=$p['id']?>" data-product-name="<?=htmlspecialchars($p['name'], ENT_QUOTES)?>" data-product-price="<?=htmlspecialchars((string)$p['price'], ENT_QUOTES)?>" data-product-unit="<?=htmlspecialchars($p['unit'] ?? 'per_piece', ENT_QUOTES)?>"><div class="product-img"><img src="<?=htmlspecialchars($p['image'] ?: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80', ENT_QUOTES)?>" alt="<?=htmlspecialchars($p['name'], ENT_QUOTES)?>"></div><div class="product-info"><span><?=htmlspecialchars($p['category'])?></span><h3><?=htmlspecialchars($p['name'])?></h3><p><?=htmlspecialchars($p['description'])?></p><div class="product-bottom"><b>Rs. <?=number_format((float)$p['price'])?> <small><?=($p['unit'] ?? '')==='per_kg'?' / KG':(($p['unit'] ?? '')==='cake_size'?' / '.(preg_match('/(Half Pound|1 Pound|2 Pound)/i',$p['name'],$m)?$m[0]:'Cake'):' / Piece')?></small></b><button type="button" class="add-to-cart">Add to Cart +</button></div></div></article><?php endforeach; ?>
 <?php if (!$items): ?><div class="empty"><div>✧</div><h3>Our menu is being prepared</h3><p>Please message us on WhatsApp for today's selection.</p><a class="btn" href="https://wa.me/<?=$wa?>" target="_blank">Ask for Menu ↗</a></div><?php endif; ?>
 </div></section>
+
+<!-- Multi-product WhatsApp checkout -->
+<div class="bakebar-cart-launch"><button type="button" id="openBakebarCart">🛒 Cart <span id="cartCount">0</span></button></div>
+<div class="bakebar-cart-overlay" id="bakebarCartOverlay" aria-hidden="true">
+  <section class="bakebar-cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="bakebar-cart-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h2 id="cartTitle">Your Order</h2></div><button type="button" id="closeBakebarCart" aria-label="Close cart">×</button></div>
+    <div id="bakebarCartItems" class="bakebar-cart-items"><p class="cart-empty">Your cart is empty. Add something delicious!</p></div>
+    <div class="bakebar-cart-total"><span>Grand Total</span><strong id="bakebarGrandTotal">Rs. 0</strong></div>
+    <form id="bakebarCheckoutForm" class="bakebar-checkout">
+      <label>Your Name<input name="customerName" required maxlength="70" placeholder="Enter your name"></label>
+      <label>Phone Number<input name="customerPhone" required type="tel" maxlength="20" placeholder="03XX XXXXXXX"></label>
+      <label>Delivery Address<input name="customerAddress" required maxlength="220" placeholder="House, street, area, city"></label>
+      <label>Order Note (optional)<textarea name="customerNote" rows="2" maxlength="250" placeholder="Any special instructions?"></textarea></label>
+      <button type="submit" class="bakebar-send-order">Send Order on WhatsApp ↗</button>
+      <p class="cart-help">Your order details will open in WhatsApp for confirmation.</p>
+    </form>
+  </section>
+</div>
 
 <div class="ad-slot" style="max-width:100%;overflow:hidden;margin:28px auto;text-align:center;padding:12px 0" aria-label="Advertisement">
   <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/11206f39e5991d4483ed7ac55187c424"></script>
@@ -105,6 +153,86 @@ $wa = '923339970005';
   root.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)show(index+(dx<0?1:-1));start();},{passive:true});
   document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
   start();
+})();
+</script>
+<script>
+(function(){
+  const cart = new Map();
+  const overlay = document.getElementById('bakebarCartOverlay');
+  const list = document.getElementById('bakebarCartItems');
+  const count = document.getElementById('cartCount');
+  const totalEl = document.getElementById('bakebarGrandTotal');
+  const money = n => 'Rs. ' + Math.round(n).toLocaleString('en-PK');
+  const unitLabel = unit => unit === 'per_kg' ? 'KG' : unit === 'cake_size' ? 'Cake' : 'Piece';
+  function openCart(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('cart-open');}
+  function closeCart(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('cart-open');}
+  function render(){
+    let total=0, units=0;
+    list.innerHTML='';
+    if(!cart.size){list.innerHTML='<p class="cart-empty">Your cart is empty. Add something delicious!</p>';}
+    cart.forEach((item,id)=>{
+      const sub=item.price*item.qty; total+=sub; units+=item.qty;
+      const row=document.createElement('div'); row.className='cart-line';
+      const info=document.createElement('div');
+      const name=document.createElement('strong'); name.textContent=item.name;
+      const detail=document.createElement('small'); detail.textContent=money(item.price)+' / '+unitLabel(item.unit)+' · '+money(sub);
+      info.append(name,detail);
+      const actions=document.createElement('div'); actions.className='cart-line-actions';
+      const minus=document.createElement('button'); minus.type='button'; minus.textContent='−'; minus.setAttribute('aria-label','Decrease quantity');
+      minus.addEventListener('click',()=>changeQty(id,-(item.unit==='per_kg'?0.5:1)));
+      const qty=document.createElement('b'); qty.textContent=String(item.qty);
+      const plus=document.createElement('button'); plus.type='button'; plus.textContent='+'; plus.setAttribute('aria-label','Increase quantity');
+      plus.addEventListener('click',()=>changeQty(id,item.unit==='per_kg'?0.5:1));
+      const remove=document.createElement('button'); remove.type='button'; remove.className='remove-cart-item'; remove.textContent='Remove';
+      remove.addEventListener('click',()=>{cart.delete(id);render();});
+      actions.append(minus,qty,plus,remove); row.append(info,actions); list.append(row);
+    });
+    count.textContent=String(units);
+    totalEl.textContent=money(total);
+  }
+  function changeQty(id,delta){const item=cart.get(id);if(!item)return;item.qty=Math.round((item.qty+delta)*100)/100;if(item.qty<=0)cart.delete(id);render();}
+  document.querySelectorAll('.product .add-to-cart').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const card=btn.closest('.product');
+      const id=card.dataset.productId;
+      const unit=card.dataset.productUnit||'per_piece';
+      const existing=cart.get(id);
+      if(existing)existing.qty+=1;
+      else cart.set(id,{name:card.dataset.productName,price:Number(card.dataset.productPrice),unit,qty:1});
+      render(); openCart();
+    });
+  });
+  document.getElementById('openBakebarCart').addEventListener('click',openCart);
+  document.getElementById('closeBakebarCart').addEventListener('click',closeCart);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeCart();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();});
+  document.getElementById('bakebarCheckoutForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!cart.size){alert('Please add at least one product to your cart.');return;}
+    const form=new FormData(e.currentTarget);
+    const name=String(form.get('customerName')||'').trim();
+    const phone=String(form.get('customerPhone')||'').trim();
+    const address=String(form.get('customerAddress')||'').trim();
+    const note=String(form.get('customerNote')||'').trim();
+    if(!name||!phone||!address){alert('Please enter your name, phone number and delivery address.');return;}
+    let total=0;
+    const lines=[ '🍰 *BAKEBAR CAFE — ORDER REQUEST*', '', 'Assalam o Alaikum! I would like to place this order:', '' ];
+    let i=1;
+    cart.forEach(item=>{
+      const sub=item.price*item.qty; total+=sub;
+      lines.push(i+'. '+item.name);
+      lines.push('   Quantity: '+item.qty+' '+unitLabel(item.unit));
+      lines.push('   Rate: '+money(item.price)+' / '+unitLabel(item.unit));
+      lines.push('   Subtotal: '+money(sub),'');
+      i++;
+    });
+    lines.push('💰 *GRAND TOTAL: '+money(total)+'*','','👤 Customer: '+name,'📞 Phone: '+phone,'📍 Address: '+address);
+    if(note)lines.push('📝 Note: '+note);
+    lines.push('','Please confirm availability and order.','Thank you! ❤️');
+    const url='https://wa.me/<?=$wa?>?text='+encodeURIComponent(lines.join('\n'));
+    window.open(url,'_blank','noopener');
+  });
+  render();
 })();
 </script>
 
