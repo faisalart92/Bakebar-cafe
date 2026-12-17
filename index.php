@@ -47,7 +47,7 @@ $wa = '923339970005';
 .bakebar-cart-head .eyebrow{margin:0 0 4px}
 #closeBakebarCart{border:0;background:#f0e5d9;border-radius:50%;width:38px;height:38px;font-size:26px;cursor:pointer}
 .bakebar-cart-items{display:grid;gap:10px}
-.cart-line{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid #eadfd4}
+.cart-line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eadfd4}.cart-line-photo{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#eee}.cart-line-info{min-width:0}.cart-line-info strong{overflow-wrap:anywhere}.cart-line-actions{flex-wrap:wrap;justify-content:flex-end}
 .cart-line strong{display:block}
 .cart-line small{color:#806d5e}
 .cart-line-actions{display:flex;align-items:center;gap:7px}
@@ -87,7 +87,7 @@ body.cart-open{overflow:hidden}
 <section class="menu-section" id="menu"><div class="section-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h2>Our <em>Menu</em></h2></div><p>Freshly made for you.</p></div>
 <div class="filters"><button class="filter active" data-filter="all">All treats</button><?php foreach ($categories as $category): ?><button class="filter" data-filter="<?=htmlspecialchars($category, ENT_QUOTES)?>"><?=htmlspecialchars($category)?></button><?php endforeach; ?></div>
 <div class="products">
-<?php foreach ($items as $p): ?><article class="product" data-category="<?=htmlspecialchars($p['category'], ENT_QUOTES)?>" data-product-id="<?=$p['id']?>" data-product-name="<?=htmlspecialchars($p['name'], ENT_QUOTES)?>" data-product-price="<?=htmlspecialchars((string)$p['price'], ENT_QUOTES)?>" data-product-unit="<?=htmlspecialchars($p['unit'] ?? 'per_piece', ENT_QUOTES)?>"><div class="product-img"><img src="<?=htmlspecialchars($p['image'] ?: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80', ENT_QUOTES)?>" alt="<?=htmlspecialchars($p['name'], ENT_QUOTES)?>"></div><div class="product-info"><span><?=htmlspecialchars($p['category'])?></span><h3><?=htmlspecialchars($p['name'])?></h3><p><?=htmlspecialchars($p['description'])?></p><div class="product-bottom"><b>Rs. <?=number_format((float)$p['price'])?> <small><?=($p['unit'] ?? '')==='per_kg'?' / KG':(($p['unit'] ?? '')==='cake_size'?' / '.(preg_match('/(Half Pound|1 Pound|2 Pound)/i',$p['name'],$m)?$m[0]:'Cake'):' / Piece')?></small></b><button type="button" class="add-to-cart">Add to Cart +</button></div></div></article><?php endforeach; ?>
+<?php foreach ($items as $p): ?><article class="product" data-category="<?=htmlspecialchars($p['category'], ENT_QUOTES)?>" data-product-id="<?=$p['id']?>" data-product-name="<?=htmlspecialchars($p['name'], ENT_QUOTES)?>" data-product-price="<?=htmlspecialchars((string)$p['price'], ENT_QUOTES)?>" data-product-unit="<?=htmlspecialchars($p['unit'] ?? 'per_piece', ENT_QUOTES)?>" data-product-image="<?=htmlspecialchars($p['image'] ?: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80', ENT_QUOTES)?>"><div class="product-img"><img src="<?=htmlspecialchars($p['image'] ?: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80', ENT_QUOTES)?>" alt="<?=htmlspecialchars($p['name'], ENT_QUOTES)?>"></div><div class="product-info"><span><?=htmlspecialchars($p['category'])?></span><h3><?=htmlspecialchars($p['name'])?></h3><p><?=htmlspecialchars($p['description'])?></p><div class="product-bottom"><b>Rs. <?=number_format((float)$p['price'])?> <small><?=($p['unit'] ?? '')==='per_kg'?' / KG':(($p['unit'] ?? '')==='cake_size'?' / '.(preg_match('/(Half Pound|1 Pound|2 Pound)/i',$p['name'],$m)?$m[0]:'Cake'):' / Piece')?></small></b><button type="button" class="add-to-cart">Add to Cart +</button></div></div></article><?php endforeach; ?>
 <?php if (!$items): ?><div class="empty"><div>✧</div><h3>Our menu is being prepared</h3><p>Please message us on WhatsApp for today's selection.</p><a class="btn" href="https://wa.me/<?=$wa?>" target="_blank">Ask for Menu ↗</a></div><?php endif; ?>
 </div></section>
 
@@ -173,19 +173,20 @@ body.cart-open{overflow:hidden}
     cart.forEach((item,id)=>{
       const sub=item.price*item.qty; total+=sub; units+=item.qty;
       const row=document.createElement('div'); row.className='cart-line';
-      const info=document.createElement('div');
+      const photo=document.createElement('img'); photo.className='cart-line-photo'; photo.src=item.image; photo.alt=item.name; photo.loading='lazy';
+      const info=document.createElement('div'); info.className='cart-line-info';
       const name=document.createElement('strong'); name.textContent=item.name;
       const detail=document.createElement('small'); detail.textContent=money(item.price)+' / '+unitLabel(item.unit)+' · '+money(sub);
       info.append(name,detail);
       const actions=document.createElement('div'); actions.className='cart-line-actions';
       const minus=document.createElement('button'); minus.type='button'; minus.textContent='−'; minus.setAttribute('aria-label','Decrease quantity');
-      minus.addEventListener('click',()=>changeQty(id,-(item.unit==='per_kg'?0.5:1)));
-      const qty=document.createElement('b'); qty.textContent=String(item.qty);
+      minus.addEventListener('click',()=>changeQty(id,-(item.unit==='per_kg'?0.25:1)));
+      const qty=document.createElement('b'); qty.textContent=String(item.qty).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
       const plus=document.createElement('button'); plus.type='button'; plus.textContent='+'; plus.setAttribute('aria-label','Increase quantity');
-      plus.addEventListener('click',()=>changeQty(id,item.unit==='per_kg'?0.5:1));
+      plus.addEventListener('click',()=>changeQty(id,item.unit==='per_kg'?0.25:1));
       const remove=document.createElement('button'); remove.type='button'; remove.className='remove-cart-item'; remove.textContent='Remove';
       remove.addEventListener('click',()=>{cart.delete(id);render();});
-      actions.append(minus,qty,plus,remove); row.append(info,actions); list.append(row);
+      actions.append(minus,qty,plus,remove); row.append(photo,info,actions); list.append(row);
     });
     count.textContent=String(units);
     totalEl.textContent=money(total);
@@ -198,7 +199,7 @@ body.cart-open{overflow:hidden}
       const unit=card.dataset.productUnit||'per_piece';
       const existing=cart.get(id);
       if(existing)existing.qty+=1;
-      else cart.set(id,{name:card.dataset.productName,price:Number(card.dataset.productPrice),unit,qty:1});
+      else cart.set(id,{name:card.dataset.productName,price:Number(card.dataset.productPrice),unit,qty:unit==='per_kg'?0.25:1,image:new URL(card.dataset.productImage,window.location.href).href});
       render(); openCart();
     });
   });
@@ -223,7 +224,9 @@ body.cart-open{overflow:hidden}
       lines.push(i+'. '+item.name);
       lines.push('   Quantity: '+item.qty+' '+unitLabel(item.unit));
       lines.push('   Rate: '+money(item.price)+' / '+unitLabel(item.unit));
-      lines.push('   Subtotal: '+money(sub),'');
+      lines.push('   Subtotal: '+money(sub));
+      if(item.image)lines.push('   Product photo: '+item.image);
+      lines.push('');
       i++;
     });
     lines.push('💰 *GRAND TOTAL: '+money(total)+'*','','👤 Customer: '+name,'📞 Phone: '+phone,'📍 Address: '+address);
