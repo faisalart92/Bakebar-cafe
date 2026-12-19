@@ -20,34 +20,6 @@ try {
   }
 } catch (Throwable $e) { $items = []; $categories = []; }
 $wa = '923339970005';
-$reviewMessage = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_review'])) {
-  $name = trim($_POST['review_name'] ?? '');
-  $rating = (int)($_POST['review_rating'] ?? 0);
-  $review = trim($_POST['review_text'] ?? '');
-  $token = $_POST['review_token'] ?? '';
-  if (empty($_SESSION['review_token']) || !hash_equals($_SESSION['review_token'], $token)) {
-    $reviewMessage = 'Security check failed. Please refresh and try again.';
-  } elseif ($name === '' || mb_strlen($name) > 70 || $rating < 1 || $rating > 5 || mb_strlen($review) < 8 || mb_strlen($review) > 700) {
-    $reviewMessage = 'Please enter your name, select 1–5 stars and write a review (8–700 characters).';
-  } else {
-    try {
-      $st = db()->prepare('INSERT INTO customer_reviews(customer_name,rating,review_text) VALUES(?,?,?)');
-      $st->execute([$name, $rating, $review]);
-      $_SESSION['review_token'] = bin2hex(random_bytes(32));
-      header('Location: index.php?review=received#reviews');
-      exit;
-    } catch (Throwable $e) { $reviewMessage = 'Sorry, your review could not be submitted right now.'; }
-  }
-}
-if (empty($_SESSION['review_token'])) $_SESSION['review_token'] = bin2hex(random_bytes(32));
-if (isset($_GET['review']) && $_GET['review'] === 'received') $reviewMessage = 'Thank you! Your review has been sent for approval.';
-$approvedReviews = [];
-$reviewAverage = 0;
-try {
-  $approvedReviews = db()->query('SELECT customer_name,rating,review_text,created_at FROM customer_reviews WHERE approved=1 ORDER BY created_at DESC LIMIT 12')->fetchAll();
-  if ($approvedReviews) $reviewAverage = (float)db()->query('SELECT AVG(rating) FROM customer_reviews WHERE approved=1')->fetchColumn();
-} catch (Throwable $e) {}
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="cg6zX31VX0VLH-jvHYlqwdEiE6ATDvgSFT1YG7ghWzM"><meta name="description" content="Visit Bakebar Cafe in Lalamusa for fresh cakes, pastries, sweets, biscuits and fast food. Find our menu and order on WhatsApp."><link rel="canonical" href="https://bakebarcafe.wuaze.com/"><meta property="og:type" content="website"><meta property="og:title" content="Bakebar Cafe | Fresh Cakes, Sweets & Fast Food in Lalamusa"><meta property="og:description" content="Freshly made cakes, pastries, sweets, biscuits and fast food in Lalamusa. Explore the menu and order on WhatsApp."><meta property="og:url" content="https://bakebarcafe.wuaze.com/"><title>Bakebar Cafe | Fresh Cakes, Sweets & Fast Food in Lalamusa</title><script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Bakebar Cafe","url":"https://bakebarcafe.wuaze.com/","telephone":"+92-333-9970005","description":"Fresh cakes, pastries, sweets, biscuits and fast food in Lalamusa, Pakistan.","address":{"@type":"PostalAddress","streetAddress":"Near Meezan Bank, G.T. Road","addressLocality":"Lalamusa","addressRegion":"Punjab","addressCountry":"PK"},"areaServed":{"@type":"City","name":"Lalamusa"},"priceRange":"Rs. 200 - Rs. 3500","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"06:00","closes":"01:00"},"servesCuisine":["Bakery","Cakes","Pastries","Sweets","Fast Food"],"image":"https://bakebarcafe.wuaze.com/assets/bakebar-logo.jpg","sameAs":["https://www.tiktok.com/@mohsin12abbas"]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="assets/style.css?v=20261218-speed1"><link rel="preload" as="image" href="assets/bakebar-logo.jpg" fetchpriority="high"><style>.brand-logo{display:block!important;width:38px!important;height:38px!important;max-width:38px!important;max-height:38px!important;flex:0 0 38px!important;object-fit:contain!important;border-radius:50%}footer .brand-logo{width:38px!important;height:38px!important;flex-basis:38px!important}@media(max-width:480px){.brand-logo{width:38px!important;height:38px!important;flex-basis:38px!important}}
 /* Bakebar menu photo slider */
@@ -102,7 +74,7 @@ body.cart-open{overflow:hidden}
 /* Frequently asked questions */
 .faq-section{padding:58px 5%;background:#fffaf5;color:#30221c}.faq-inner{max-width:900px;margin:auto}.faq-list{display:grid;gap:10px;margin-top:24px}.faq-list details{background:#fff;border:1px solid #eadfd4;border-radius:12px;padding:0 18px}.faq-list summary{cursor:pointer;list-style:none;padding:17px 30px 17px 0;font-weight:700;position:relative}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:'+';position:absolute;right:2px;top:13px;font-size:23px;color:#8a5b32}.faq-list details[open] summary:after{content:'−'}.faq-list details p{margin:0;padding:0 0 17px;color:#75645a;line-height:1.65;font-size:14px}@media(max-width:600px){.faq-section{padding:40px 16px}.faq-list summary{font-size:14px}}
 </style></head><body>
-<header class="top"><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo" width="38" height="38" decoding="async"><span>BAKEBAR <small>CAFE</small></span></a><nav><a href="#menu">Menu</a><a href="faq.php">FAQs</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp ↗</a></header>
+<header class="top"><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo" width="38" height="38" decoding="async"><span>BAKEBAR <small>CAFE</small></span></a><nav><a href="#menu">Menu</a><a href="faq.php">FAQs</a><a href="reviews.php">Reviews</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp ↗</a></header>
 <div class="opening-hours" id="bakebarOpeningHours" aria-live="polite" aria-label="Bakery opening status"><span class="hours-dot" aria-hidden="true"></span><span id="bakebarHoursText">Daily: 6:00 AM – 1:00 AM</span><strong id="bakebarOpenStatus">Checking status…</strong></div>
 
 <?php if ($slides): ?>
@@ -149,10 +121,6 @@ body.cart-open{overflow:hidden}
 </div>
 
 </div>
-<section class="customer-reviews" id="reviews"><div class="reviews-inner"><div class="section-head"><div><p class="eyebrow">KIND WORDS</p><h2>Customer <em>Reviews</em></h2></div><?php if ($approvedReviews): ?><p class="review-average">★ <?=number_format($reviewAverage,1)?> / 5 <small>Customer rating</small></p><?php endif; ?></div>
-<?php if ($reviewMessage): ?><p class="review-notice" role="status"><?=htmlspecialchars($reviewMessage,ENT_QUOTES,'UTF-8')?></p><?php endif; ?>
-<?php if ($approvedReviews): ?><div class="review-grid"><?php foreach ($approvedReviews as $r): ?><article class="review-card"><div class="review-stars" aria-label="<?= (int)$r['rating'] ?> out of 5 stars"><?=str_repeat('★',(int)$r['rating'])?><span><?=str_repeat('☆',5-(int)$r['rating'])?></span></div><p><?=nl2br(htmlspecialchars($r['review_text'],ENT_QUOTES,'UTF-8'))?></p><strong><?=htmlspecialchars($r['customer_name'],ENT_QUOTES,'UTF-8')?></strong></article><?php endforeach; ?></div><?php else: ?><p class="reviews-empty">Be the first to share your Bakebar Cafe experience.</p><?php endif; ?>
-<div class="review-form-card"><h3>Share your experience</h3><p>Your review will appear after our team approves it.</p><form method="post" action="index.php#reviews"><input type="hidden" name="review_token" value="<?=htmlspecialchars($_SESSION['review_token'],ENT_QUOTES,'UTF-8')?>"><label>Your name<input name="review_name" maxlength="70" required placeholder="Enter your name"></label><label>Your rating<select name="review_rating" required><option value="">Select stars</option><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Poor</option></select></label><label>Your review<textarea name="review_text" minlength="8" maxlength="700" rows="4" required placeholder="Tell us about your experience..."></textarea></label><button class="btn" type="submit" name="submit_review" value="1">Submit Review</button></form></div></div></section>
 <section class="contact" id="contact"><div><p class="eyebrow">LET'S MAKE IT SWEET</p><h2>We'd love to<br><em>hear from you.</em></h2></div><div class="contact-details"><p>Have a question or a special request? Get in touch and let's make it happen.</p><p><strong>Our Location</strong><br>Near Meezan Bank, G.T. Road, Lalamusa, Pakistan.</p><a href="https://wa.me/<?=$wa?>" target="_blank">WhatsApp · 0333 9970005 ↗</a></div></section></main>
 
 <footer><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo"><span>BAKEBAR <small>CAFE</small></span></a><span>© <?=date('Y')?> Bakebar Cafe. Made with love.</span><a href="admin/login.php">Admin</a></footer><a class="whatsapp" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank" rel="noopener" title="Order on WhatsApp" aria-label="Order on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.35L3.3 28.9l6.72-1.76A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.9 0-3.76-.5-5.38-1.45l-.39-.23-3.99 1.05 1.07-3.89-.25-.4a10.35 10.35 0 1 1 8.94 4.92Zm5.68-7.75c-.31-.16-1.84-.91-2.13-1.01-.29-.11-.5-.16-.71.16-.21.31-.81 1.01-.99 1.22-.18.21-.36.24-.67.08-.31-.16-1.31-.48-2.5-1.53-.92-.82-1.54-1.84-1.72-2.15-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.11-.21.05-.39-.03-.55-.08-.16-.71-1.71-.97-2.34-.25-.61-.51-.53-.71-.54h-.61c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.29 3.24c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.45.21 1.99.13.61-.09 1.84-.75 2.1-1.48.26-.73.26-1.35.18-1.48-.08-.13-.29-.21-.6-.37Z"/></svg></a><a class="tiktok-btn" href="https://www.tiktok.com/@mohsin12abbas?_r=1&amp;_t=ZS-9C5vT6fVzA9" target="_blank" rel="noopener noreferrer" title="Follow us on TikTok" aria-label="Follow us on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 7.1a6.8 6.8 0 0 1-4.2-1.4v8.1a6.2 6.2 0 1 1-5.4-6.1v3.3a2.9 2.9 0 1 0 2.1 2.8V2.5h3.3c.2 2.2 1.8 4 4.2 4.3v.3Z"/></svg></a><script src="assets/app.js"></script>
