@@ -11,7 +11,6 @@ $visible = (int)$pdo->query('SELECT COUNT(*) FROM products WHERE active=1')->fet
 $categoriesCount = (int)$pdo->query('SELECT COUNT(*) FROM categories')->fetchColumn();
 $slidesCount = 0;
 try { $slidesCount = (int)$pdo->query('SELECT COUNT(*) FROM menu_slides')->fetchColumn(); } catch (Throwable $e) {}
-$products = $pdo->query('SELECT id,name,category,price,unit,active FROM products ORDER BY id DESC')->fetchAll();
 $adminName = htmlspecialchars($_SESSION['admin_name'] ?? 'Admin', ENT_QUOTES, 'UTF-8');
 function priceUnit($unit) {
   if ($unit === 'cake_size') return 'per pound';
@@ -56,11 +55,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 </section>
 
 <section class="panel">
-  <div class="panel-head"><div><h3>All Products</h3><p>Your complete website menu in one place.</p></div><a class="add" href="products.php#product-form">＋ Add Product</a></div>
-  <?php if (!$products): ?><div class="empty">No products have been added yet.</div><?php else: ?>
-  <div class="table-wrap"><table><thead><tr><th>Product name</th><th>Category</th><th>Price</th><th>Rate</th><th>Status</th></tr></thead><tbody>
-  <?php foreach ($products as $p): ?><tr><td><?=htmlspecialchars($p['name'])?></td><td><?=htmlspecialchars($p['category'])?></td><td>Rs. <?=number_format((float)$p['price'])?></td><td><?=htmlspecialchars(priceUnit($p['unit'] ?? ''))?></td><td><span class="status <?=((int)$p['active']===1?'':'off')?>"><?=((int)$p['active']===1?'Visible':'Hidden')?></span></td></tr><?php endforeach; ?>
-  </tbody></table></div><?php endif; ?>
+  <div class="panel-head"><div><h3>Manage your website</h3><p>Each section has its own dedicated management page.</p></div></div>
+  <div class="empty">Choose a section below to manage products, categories, homepage slides or customer reviews. Order management will be added as the next upgrade.</div>
 </section>
 
 <div class="actions">
