@@ -115,7 +115,7 @@ footer{position:relative;padding-bottom:42px!important}footer>a[href="admin/logi
       <label>Delivery Address<input name="customerAddress" required maxlength="220" placeholder="House, street, area, city"></label>
       <label>Order Note (optional)<textarea name="customerNote" rows="2" maxlength="250" placeholder="Any special instructions?"></textarea></label>
       <button type="submit" class="bakebar-send-order">Send Order on WhatsApp ↗</button>
-      <p class="cart-help">Your order details will open in WhatsApp for confirmation.</p>
+      <p class="cart-help">Your order will be saved first, then WhatsApp will open for confirmation.</p>
     </form>
   </section>
 </div>
@@ -192,7 +192,7 @@ footer{position:relative;padding-bottom:42px!important}footer>a[href="admin/logi
       const id=card.dataset.productId;
       const unit=card.dataset.productUnit||'per_piece';
       const existing=cart.get(id);
-      if(existing)existing.qty+=1;
+      if(existing)existing.qty=Math.round((existing.qty+(unit==='per_kg'?0.25:1))*100)/100;
       else cart.set(id,{name:card.dataset.productName,price:Number(card.dataset.productPrice),unit,qty:unit==='per_kg'?0.25:1,image:new URL(card.dataset.productImage,window.location.href).href});
       render(); openCart();
     });
