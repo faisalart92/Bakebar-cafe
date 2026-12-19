@@ -201,7 +201,7 @@ footer{position:relative;padding-bottom:42px!important}footer>a[href="admin/logi
   document.getElementById('closeBakebarCart').addEventListener('click',closeCart);
   overlay.addEventListener('click',e=>{if(e.target===overlay)closeCart();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart();});
-  document.getElementById('bakebarCheckoutForm').addEventListener('submit',e=>{
+  document.getElementById('bakebarCheckoutForm').addEventListener('submit',async e=>{
     e.preventDefault();
     if(!cart.size){alert('Please add at least one product to your cart.');return;}
     const form=new FormData(e.currentTarget);
@@ -210,24 +210,54 @@ footer{position:relative;padding-bottom:42px!important}footer>a[href="admin/logi
     const address=String(form.get('customerAddress')||'').trim();
     const note=String(form.get('customerNote')||'').trim();
     if(!name||!phone||!address){alert('Please enter your name, phone number and delivery address.');return;}
-    let total=0;
-    const lines=[ '🍰 *BAKEBAR CAFE — ORDER REQUEST*', '', 'Assalam o Alaikum! I would like to place this order:', '' ];
-    let i=1;
-    cart.forEach(item=>{
-      const sub=item.price*item.qty; total+=sub;
-      lines.push(i+'. '+item.name);
-      lines.push('   Quantity: '+item.qty+' '+unitLabel(item.unit));
-      lines.push('   Rate: '+money(item.price)+' / '+unitLabel(item.unit));
-      lines.push('   Subtotal: '+money(sub));
-      if(item.image)lines.push('   Product photo: '+item.image);
-      lines.push('');
-      i++;
-    });
-    lines.push('💰 *GRAND TOTAL: '+money(total)+'*','','👤 Customer: '+name,'📞 Phone: '+phone,'📍 Address: '+address);
-    if(note)lines.push('📝 Note: '+note);
-    lines.push('','Please confirm availability and order.','Thank you! ❤️');
-    const url='https://wa.me/<?=$wa?>?text='+encodeURIComponent(lines.join('\n'));
-    window.open(url,'_blank','noopener');
+    const submitButton=e.currentTarget.querySelector('button[type="submit"]');
+    const originalText=submitButton.textContent;
+    const waWindow=window.open('about:blank','_blank');
+    submitButton.disabled=true;
+    submitButton.textContent='Saving your order…';
+    try{
+      const response=await fetch('api/place-order.php',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          customerName:name,
+          customerPhone:phone,
+          customerAddress:address,
+          customerNote:note,
+          items:[...cart.entries()].map(([id,item])=>({product_id:Number(id),quantity:item.qty}))
+        })
+      });
+      const result=await response.json();
+      if(!response.ok||!result.success) throw new Error(result.message||'Order could not be saved.');
+      const orderCode=result.order_code;
+      const total=Number(result.total||0);
+      const trackingUrl=new URL('order-status.php',window.location.href);
+      const lines=[ '🍰 *BAKEBAR CAFE — NEW ORDER*', '', 'Order ID: *'+orderCode+'*', 'Status: Pending', '', 'Assalam o Alaikum! I placed this order on your website:', '' ];
+      (result.items||[]).forEach((item,i)=>{
+        const unit=unitLabel(item.unit);
+        lines.push((i+1)+'. '+item.name);
+        lines.push('   Quantity: '+item.quantity+' '+unit);
+        lines.push('   Rate: '+money(Number(item.price))+' / '+unit);
+        lines.push('   Subtotal: '+money(Number(item.subtotal)));
+        if(item.image) lines.push('   Product photo: '+new URL(item.image,window.location.href).href);
+        lines.push('');
+      });
+      lines.push('💰 *GRAND TOTAL: '+money(total)+'*','','👤 Customer: '+name,'📞 Phone: '+phone,'📍 Address: '+address);
+      if(note)lines.push('📝 Note: '+note);
+      lines.push('','📦 Track order: '+trackingUrl.href,'','Please confirm availability and order.','Thank you! ❤️');
+      const waUrl='https://wa.me/<?=$wa?>?text='+encodeURIComponent(lines.join('\n'));
+      if(waWindow) waWindow.location.href=waUrl;
+      else window.location.href=waUrl;
+      cart.clear();
+      render();
+      closeCart();
+    }catch(error){
+      if(waWindow)waWindow.close();
+      alert(error.message||'Order save failed. Please contact us on WhatsApp.');
+    }finally{
+      submitButton.disabled=false;
+      submitButton.textContent=originalText;
+    }
   });
   render();
 })();
