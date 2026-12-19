@@ -68,7 +68,7 @@ body.cart-open{overflow:hidden}
 .opening-hours{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;background:#f7eee5;color:#4a3022;font-size:14px;font-weight:600;text-align:center}.opening-hours .hours-dot{width:8px;height:8px;border-radius:50%;background:#2f9959;flex:0 0 8px}@media(max-width:480px){.opening-hours{font-size:12px;padding:10px 8px}}
 </style></head><body>
 <header class="top"><a class="brand" href="#"><img class="brand-logo" src="assets/bakebar-logo.jpg" alt="Bakebar Cafe logo" width="38" height="38" decoding="async"><span>BAKEBAR <small>CAFE</small></span></a><nav><a href="#menu">Menu</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="https://wa.me/<?=$wa?>?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20place%20an%20order" target="_blank">Order on WhatsApp ↗</a></header>
-<div class="opening-hours" aria-label="Bakery opening hours"><span class="hours-dot" aria-hidden="true"></span><span>Open Daily: 6:00 AM – 1:00 AM</span></div>
+<div class="opening-hours" id="bakebarOpeningHours" aria-live="polite" aria-label="Bakery opening status"><span class="hours-dot" aria-hidden="true"></span><span id="bakebarHoursText">Daily: 6:00 AM – 1:00 AM</span><strong id="bakebarOpenStatus">Checking status…</strong></div>
 
 <?php if ($slides): ?>
 <section class="menu-slider" id="menuSlider" aria-label="Bakebar Cafe menu pictures">
@@ -223,6 +223,28 @@ body.cart-open{overflow:hidden}
     window.open(url,'_blank','noopener');
   });
   render();
+})();
+</script>
+
+
+<script>
+(function(){
+  const status=document.getElementById('bakebarOpenStatus');
+  const strip=document.getElementById('bakebarOpeningHours');
+  if(!status||!strip)return;
+  function updateStatus(){
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const hour=Number(parts.find(p=>p.type==='hour').value);
+    const minute=Number(parts.find(p=>p.type==='minute').value);
+    const now=hour*60+minute;
+    const isOpen=now>=360||now<60;
+    status.textContent=isOpen?'OPEN NOW':'CLOSED';
+    status.style.color=isOpen?'#21834b':'#b33b32';
+    strip.querySelector('.hours-dot').style.background=isOpen?'#2f9959':'#b33b32';
+    strip.setAttribute('aria-label',isOpen?'Bakebar Cafe is open now':'Bakebar Cafe is currently closed');
+  }
+  updateStatus();
+  setInterval(updateStatus,30000);
 })();
 </script>
 
