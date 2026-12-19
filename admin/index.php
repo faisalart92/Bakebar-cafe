@@ -3,6 +3,7 @@ session_start();
 if (empty($_SESSION['admin_id'])) { header('Location: login.php'); exit; }
 require_once __DIR__ . '/../config.php';
 $pdo = db();
+$pdo->exec("CREATE TABLE IF NOT EXISTS customer_reviews (id INT AUTO_INCREMENT PRIMARY KEY, customer_name VARCHAR(70) NOT NULL, rating TINYINT UNSIGNED NOT NULL, review_text VARCHAR(700) NOT NULL, approved TINYINT(1) NOT NULL DEFAULT 0, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX (approved, created_at)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 $pdo->exec("CREATE TABLE IF NOT EXISTS categories (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(60) NOT NULL UNIQUE, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 $pdo->exec("INSERT IGNORE INTO categories(name) SELECT DISTINCT category FROM products WHERE category <> ''");
 $total = (int)$pdo->query('SELECT COUNT(*) FROM products')->fetchColumn();
