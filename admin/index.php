@@ -6,6 +6,8 @@ $pdo = db();
 $pdo->exec("CREATE TABLE IF NOT EXISTS customer_reviews (id INT AUTO_INCREMENT PRIMARY KEY, customer_name VARCHAR(70) NOT NULL, rating TINYINT UNSIGNED NOT NULL, review_text VARCHAR(700) NOT NULL, approved TINYINT(1) NOT NULL DEFAULT 0, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX (approved, created_at)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 $pdo->exec("CREATE TABLE IF NOT EXISTS categories (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(60) NOT NULL UNIQUE, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 $pdo->exec("INSERT IGNORE INTO categories(name) SELECT DISTINCT category FROM products WHERE category <> ''");
+$pdo->exec("CREATE TABLE IF NOT EXISTS customer_orders (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, order_code VARCHAR(20) NOT NULL UNIQUE, customer_name VARCHAR(70) NOT NULL, customer_phone VARCHAR(20) NOT NULL, customer_address VARCHAR(220) NOT NULL, customer_note VARCHAR(250) DEFAULT NULL, items_json LONGTEXT NOT NULL, total_amount DECIMAL(10,2) NOT NULL, status ENUM('Pending','Preparing','Ready') NOT NULL DEFAULT 'Pending', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, INDEX idx_order_phone (customer_phone), INDEX idx_order_status_created (status, created_at)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+$pendingOrders = (int)$pdo->query("SELECT COUNT(*) FROM customer_orders WHERE status='Pending'")->fetchColumn();
 $total = (int)$pdo->query('SELECT COUNT(*) FROM products')->fetchColumn();
 $visible = (int)$pdo->query('SELECT COUNT(*) FROM products WHERE active=1')->fetchColumn();
 $categoriesCount = (int)$pdo->query('SELECT COUNT(*) FROM categories')->fetchColumn();
@@ -34,7 +36,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:24px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 19px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:8px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:15px;margin-top:18px;overflow:hidden}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}.panel-head h3{font-size:16px;margin:0}.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
 .add{display:inline-block;background:var(--brown);color:white;text-decoration:none;padding:10px 14px;border-radius:9px;font-size:12px;font-weight:bold;white-space:nowrap}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:13px 18px;border-bottom:1px solid #f0e9e2;font-size:12px}th{color:var(--muted);font-weight:600;background:#fdfbf8}tr:last-child td{border-bottom:0}.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;background:#eaf3eb;color:#41694a}.status.off{background:#f5eae5;color:#98634f}.empty{padding:25px;color:var(--muted);font-size:13px}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.action{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;text-decoration:none;color:var(--ink);display:block;transition:.15s}.action:hover{border-color:var(--gold);transform:translateY(-2px)}.action .symbol{width:39px;height:39px;border-radius:11px;background:#f5ece3;display:grid;place-items:center;font-size:19px;margin-bottom:12px}.action h3{font-size:14px;margin:0 0 6px}.action p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 14px}.action b{font-size:11px;color:var(--brown)}
+.actions{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}.action{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;text-decoration:none;color:var(--ink);display:block;transition:.15s}.action:hover{border-color:var(--gold);transform:translateY(-2px)}.action .symbol{width:39px;height:39px;border-radius:11px;background:#f5ece3;display:grid;place-items:center;font-size:19px;margin-bottom:12px}.action h3{font-size:14px;margin:0 0 6px}.action p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 14px}.action b{font-size:11px;color:var(--brown)}
 .note{font-size:11px;color:var(--muted);text-align:center;margin-top:25px}
 @media(max-width:900px){.actions{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.wrap{padding:14px 12px 35px}header{padding:14px}.brand h1{font-size:15px}.logo{width:40px;height:40px}.intro h2{font-size:22px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.actions{grid-template-columns:1fr}.panel-head{padding:15px}.add{padding:9px 11px}}
@@ -56,7 +58,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 
 <section class="panel">
   <div class="panel-head"><div><h3>Manage your website</h3><p>Each section has its own dedicated management page.</p></div></div>
-  <div class="empty">Choose a section below to manage products, categories, homepage slides or customer reviews. Order management will be added as the next upgrade.</div>
+  <div class="empty">Choose a section below to manage products, categories, homepage slides, customer reviews and customer orders.</div>
 </section>
 
 <div class="actions">
@@ -64,6 +66,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
   <a class="action" href="categories.php"><div class="symbol">▦</div><h3>Categories</h3><p>Add a new menu category or rename and organize existing categories.</p><b>Add Category →</b></a>
   <a class="action" href="reviews.php"><div class="symbol">★</div><h3>Customer Reviews</h3><p>Read customer feedback and approve or hide reviews before they appear publicly.</p><b>Manage Reviews →</b></a>
   <a class="action" href="slides.php#add-slide"><div class="symbol">▣</div><h3>Homepage Slides</h3><p>Upload new pictures for the homepage slider and manage existing slides.</p><b>Add Slide →</b></a>
+  <a class="action" href="orders.php"><div class="symbol">🛍</div><h3>Orders <span class="status"><?=$pendingOrders?> pending</span></h3><p>View customer orders and update Pending, Preparing or Ready status.</p><b>Manage Orders →</b></a>
 </div>
 <p class="note">Bakebar Cafe · Admin Dashboard</p>
 </div>
