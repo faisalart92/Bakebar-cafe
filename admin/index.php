@@ -69,6 +69,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
   <a class="action" href="reviews.php"><div class="symbol">★</div><h3>Customer Reviews</h3><p>Read customer feedback and approve or hide reviews before they appear publicly.</p><b>Manage Reviews →</b></a>
   <a class="action" href="slides.php#add-slide"><div class="symbol">▣</div><h3>Homepage Slides</h3><p>Upload new pictures for the homepage slider and manage existing slides.</p><b>Add Slide →</b></a>
   <a class="action" href="orders.php"><div class="symbol">🛍</div><h3>Orders <span class="status"><?=$pendingOrders?> pending</span></h3><p>View customer orders and update Pending, Preparing or Ready status.</p><b>Manage Orders →</b></a>
+  <a class="action" href="cake-templates.php"><div class="symbol">🎂</div><h3>Cake Templates</h3><p>Add, edit, hide or delete ready-made designs customers can select on the custom cake page.</p><b>Manage Templates →</b></a>
   <a class="action" href="custom-cake-orders.php"><div class="symbol">🎂</div><h3>Custom Cake Orders</h3><p>Review customer cake designs, uploaded reference photos and required dates. Update request progress.</p><b>Manage Custom Cakes →</b></a>
 </div>
 <p class="note">Bakebar Cafe · Admin Dashboard</p>
