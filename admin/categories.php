@@ -1,5 +1,5 @@
 <?php
-session_start(); if(empty($_SESSION['admin_id'])){header('Location: login.php');exit;}
+require_once __DIR__ . '/auth.php';
 require_once __DIR__.'/../config.php'; $pdo=db();
 $pdo->exec("CREATE TABLE IF NOT EXISTS categories (id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(60) NOT NULL UNIQUE,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 $pdo->exec("INSERT IGNORE INTO categories(name) SELECT DISTINCT category FROM products WHERE category <> ''");
