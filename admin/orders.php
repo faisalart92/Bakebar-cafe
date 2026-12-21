@@ -18,8 +18,8 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS customer_orders (
   INDEX idx_order_status_created (status, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 $msg = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !admin_csrf_valid()) $error = 'Security check failed. Refresh and try again.';
 $error = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !admin_csrf_valid()) $error = 'Security check failed. Refresh and try again.';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && admin_csrf_valid()) {
   $id = (int)($_POST['order_id'] ?? 0);
   $status = (string)($_POST['status'] ?? '');
