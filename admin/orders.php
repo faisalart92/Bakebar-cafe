@@ -18,8 +18,9 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS customer_orders (
   INDEX idx_order_status_created (status, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 $msg = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !admin_csrf_valid()) $error = 'Security check failed. Refresh and try again.';
 $error = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && admin_csrf_valid()) {
   $id = (int)($_POST['order_id'] ?? 0);
   $status = (string)($_POST['status'] ?? '');
   if ($id < 1 || !in_array($status, ['Pending','Preparing','Ready'], true)) $error = 'Invalid order status.';
@@ -60,7 +61,7 @@ function orderItems($json) { $v=json_decode((string)$json,true); return is_array
  <div class="order-customer"><p><b>Customer:</b> <?=h($order['customer_name'])?></p><p><b>Phone:</b> <?=h($order['customer_phone'])?></p><p><b>Address:</b> <?=h($order['customer_address'])?></p><p><b>Total:</b> Rs. <?=number_format((float)$order['total_amount'])?></p></div>
  <div class="order-items"><?php foreach($items as $item):?><div class="order-item"><span><?=h($item['name']??'Item')?> × <?=h($item['quantity']??1)?> <?=h(($item['unit']??'')==='per_kg'?'KG':(($item['unit']??'')==='cake_size'?'Cake':'Piece'))?></span><b>Rs. <?=number_format((float)($item['subtotal']??0))?></b></div><?php endforeach;?></div>
  <?php if(trim((string)$order['customer_note'])!==''):?><div class="order-note"><b>Customer note:</b> <?=h($order['customer_note'])?></div><?php endif;?>
- <form method="post" class="order-actions"><input type="hidden" name="order_id" value="<?=(int)$order['id']?>"><label for="status-<?=(int)$order['id']?>">Update status</label><select id="status-<?=(int)$order['id']?>" name="status"><?php foreach($allowed as $s):?><option value="<?=h($s)?>" <?=$order['status']===$s?'selected':''?>><?=h($s)?></option><?php endforeach;?></select><button type="submit">Save Status</button><?php $digits=preg_replace('/\D+/','',(string)$order['customer_phone']); ?><a class="text-link" target="_blank" rel="noopener" href="https://wa.me/<?=h($digits)?>?text=<?=rawurlencode('Your Bakebar Cafe order '.$order['order_code'].' is now '.$order['status'].'. Thank you!')?>">WhatsApp Customer ↗</a></form>
+ <form method="post" class="order-actions"><input type="hidden" name="csrf" value="<?=h(admin_csrf_token())?>"><input type="hidden" name="order_id" value="<?=(int)$order['id']?>"><label for="status-<?=(int)$order['id']?>">Update status</label><select id="status-<?=(int)$order['id']?>" name="status"><?php foreach($allowed as $s):?><option value="<?=h($s)?>" <?=$order['status']===$s?'selected':''?>><?=h($s)?></option><?php endforeach;?></select><button type="submit">Save Status</button><?php $digits=preg_replace('/\D+/','',(string)$order['customer_phone']); ?><a class="text-link" target="_blank" rel="noopener" href="https://wa.me/<?=h($digits)?>?text=<?=rawurlencode('Your Bakebar Cafe order '.$order['order_code'].' is now '.$order['status'].'. Thank you!')?>">WhatsApp Customer ↗</a></form>
 </article>
 <?php endforeach;?>
 </main></body></html>
