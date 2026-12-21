@@ -9,7 +9,7 @@ $name=trim((string)($_POST['customer_name']??''));$phone=trim((string)($_POST['c
 $template=trim((string)($_POST['template']??''));$size=trim((string)($_POST['size']??''));$flavour=trim((string)($_POST['flavour']??''));$occasion=trim((string)($_POST['occasion']??''));$date=trim((string)($_POST['required_date']??''));$time=trim((string)($_POST['preferred_time']??''));$cakeName=trim((string)($_POST['cake_name']??''));$design=trim((string)($_POST['design_note']??''));$extra=trim((string)($_POST['extra_note']??''));
 if($name===''||mb_strlen($name)>70||$phone===''||mb_strlen($phone)>20||$address===''||mb_strlen($address)>220||$template===''||mb_strlen($template)>80||$size===''||$flavour===''||$occasion===''||$date==='')cc_respond(422,['success'=>false,'message'=>'Please complete all required fields.']);
 if(!is_numeric($size)||(float)$size<3||(float)$size>999999)cc_respond(422,['success'=>false,'message'=>'Custom cake size must be at least 3 pounds.']);
-$size=rtrim(rtrim(number_format((float)$size,2,'.','0'),'0'),'.').' Pound';
+$size=rtrim(rtrim(number_format((float)$size,2,'.',''),'0'),'.').' Pound';
 $d=DateTime::createFromFormat('Y-m-d',$date);if(!$d||$d->format('Y-m-d')!==$date||$date<date('Y-m-d'))cc_respond(422,['success'=>false,'message'=>'Please choose a valid future date.']);
 if(mb_strlen($cakeName)>60||mb_strlen($design)>600||mb_strlen($extra)>400)cc_respond(422,['success'=>false,'message'=>'One of the notes is too long.']);
 $photoPath='';
