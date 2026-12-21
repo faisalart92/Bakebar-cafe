@@ -9,6 +9,22 @@ $templates = [
  ['Chocolate Dream','Chocolate','https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85'],
  ['Photo Cake','Photo Cake','https://images.unsplash.com/photo-1562777717-dc6984f65a63?auto=format&fit=crop&w=900&q=85']
 ];
+try {
+ require_once __DIR__ . '/config.php';
+ $pdo = db();
+ $pdo->exec("CREATE TABLE IF NOT EXISTS custom_cake_templates (
+   id INT AUTO_INCREMENT PRIMARY KEY,
+   title VARCHAR(80) NOT NULL,
+   category VARCHAR(60) NOT NULL DEFAULT 'Custom',
+   image VARCHAR(255) NOT NULL,
+   active TINYINT(1) NOT NULL DEFAULT 1,
+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+ ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+ $saved = $pdo->query("SELECT title,category,image FROM custom_cake_templates WHERE active=1 ORDER BY id DESC")->fetchAll();
+ if ($saved) $templates = array_map(fn($r)=>[$r['title'],$r['category'],$r['image']],$saved);
+} catch (Throwable $e) {
+ error_log('Bakebar cake templates load failed: '.$e->getMessage());
+}
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Design your own custom cake at Bakebar Cafe in Lalamusa. Choose a template, size, flavour and message."><title>Customize Your Cake | Bakebar Cafe</title><link rel="stylesheet" href="assets/style.css?v=20261221-customcake"><style>
 :root{--cc-ink:#30221c;--cc-muted:#88776e;--cc-line:#eadfd4;--cc-brown:#714633;--cc-gold:#c69a68}
