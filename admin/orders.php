@@ -1,6 +1,5 @@
 <?php
-session_start();
-if (empty($_SESSION['admin_id'])) { header('Location: login.php'); exit; }
+require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/../config.php';
 $pdo = db();
 $pdo->exec("CREATE TABLE IF NOT EXISTS customer_orders (
