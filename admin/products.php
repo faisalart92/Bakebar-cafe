@@ -37,9 +37,10 @@ if ($_SERVER['REQUEST_METHOD']==='POST' && admin_csrf_valid()) {
 $categories=$pdo->query('SELECT * FROM categories ORDER BY name')->fetchAll();
 $edit=null; if(isset($_GET['edit'])) { $st=$pdo->prepare('SELECT * FROM products WHERE id=?'); $st->execute([(int)$_GET['edit']]); $edit=$st->fetch(); }
 $products=$pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll();
-?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products | Bakebar Admin</title><link rel="stylesheet" href="../assets/style.css?v=20261213"></head><body class="admin-bg"><main class="admin-wrap">
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products | Bakebar Admin</title>
+<link rel="stylesheet" href="admin-pro.css?v=20261224"><link rel="stylesheet" href="../assets/style.css?v=20261213"></head><body class="admin-bg"><main class="admin-wrap">
 <header class="admin-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h1>Products</h1><p>Add, edit, hide and manage menu prices.</p></div><a class="text-link" href="logout.php">Log out ↗</a></header>
-<nav class="admin-quick-links"><a href="index.php">Dashboard</a><a href="products.php">Products</a><a href="categories.php">Categories</a><a href="slides.php">Slider</a></nav>
+<nav class="bb-sidebar"><a href="index.php">Dashboard</a><a href="products.php" class="active">Products</a><a href="categories.php">Categories</a><a href="slides.php">Homepage Slides</a><a href="orders.php">Orders</a><a href="reviews.php">Reviews</a><a href="cake-templates.php">Cake Templates</a><a href="custom-cake-orders.php">Custom Cake Orders</a><a href="../index.php">View Website</a><a href="logout.php">Log out</a></nav>
 <?php if($msg):?><p class="success"><?=htmlspecialchars($msg)?></p><?php endif;?><?php if($error):?><p class="error"><?=htmlspecialchars($error)?></p><?php endif;?>
 <section class="admin-card" id="product-form"><h2><?=$edit?'Edit product':'＋ Add product'?></h2><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=htmlspecialchars(admin_csrf_token(),ENT_QUOTES)?>"><input type="hidden" name="id" value="<?=htmlspecialchars($edit['id']??'')?>">
 <label>Product name<input name="name" required value="<?=htmlspecialchars($edit['name']??'')?>"></label>
