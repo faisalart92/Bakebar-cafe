@@ -33,6 +33,7 @@ function priceUnit($unit) {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin Dashboard | Bakebar Cafe</title>
+<link rel="stylesheet" href="admin-pro.css?v=20261224">
 <style>
 :root{--ink:#30221c;--muted:#88776e;--cream:#faf6f0;--white:#fff;--line:#eadfd4;--brown:#714633;--gold:#c69a68;--green:#54765c}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
@@ -50,12 +51,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 @media(max-width:650px){.wrap{padding:14px 12px 35px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:14px;min-height:100px}.stat strong{font-size:25px}header{padding:14px}.brand h1{font-size:15px}.logo{width:40px;height:40px}.intro h2{font-size:22px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.actions{grid-template-columns:1fr}.panel-head{padding:15px}.add{padding:9px 11px}}
 </style>
 </head>
-<body>
+<body class='bb-admin-dashboard'>
 <div class="wrap">
 <header>
   <div class="brand"><div class="logo">B</div><div><h1>BAKEBAR CAFE</h1><p>ADMIN MANAGEMENT</p></div></div>
   <a class="logout" href="logout.php">Log out</a>
 </header>
+<nav class="bb-sidebar"><a href="index.php" class="active">Dashboard</a><a href="products.php">Products</a><a href="categories.php">Categories</a><a href="slides.php">Homepage Slides</a><a href="orders.php">Orders</a><a href="reviews.php">Reviews</a><a href="cake-templates.php">Cake Templates</a><a href="custom-cake-orders.php">Custom Cake Orders</a><a href="../index.php">View Website</a><a href="logout.php">Log out</a></nav>
 <section class="intro"><h2>Dashboard</h2><p>Welcome back, <?=$adminName?>. Here is your cafe at a glance.</p></section>
 <?php $pendingReviews = (int)$pdo->query('SELECT COUNT(*) FROM customer_reviews WHERE approved=0')->fetchColumn(); ?>
 <section class="stats">
