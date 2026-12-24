@@ -1,0 +1,24 @@
+:root{--bb-ink:#2d211b;--bb-paper:#fffdf9;--bb-line:#e9ddcf;--bb-brown:#65432f;--bb-gold:#bd9461}
+body.admin-bg,body.bb-admin-dashboard{margin:0!important;padding:0!important;min-height:100vh;background:#f6f0e8!important;color:var(--bb-ink)}
+.bb-sidebar{position:fixed!important;z-index:100;inset:0 auto 0 0;width:248px;height:100vh;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding:25px 16px!important;margin:0!important;background:linear-gradient(180deg,#34241c,#241913)!important;border-right:1px solid #59402f;box-shadow:8px 0 28px #2d1d141c;overflow-y:auto}
+.bb-sidebar:before{content:"BAKEBAR CAFE";display:block;color:#fff;font:700 17px Georgia,serif;letter-spacing:1.5px;padding:7px 12px 3px}
+.bb-sidebar:after{content:"PREMIUM ADMIN PANEL";display:block;order:0;color:#c9a77e;font-size:9px;letter-spacing:2px;padding:0 12px 24px}
+.bb-sidebar a{display:flex!important;align-items:center;gap:11px;padding:12px 13px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#e8dbcf!important;text-decoration:none!important;font-size:12px!important;font-weight:600;white-space:nowrap}
+.bb-sidebar a:before{content:"";width:6px;height:6px;border-radius:50%;background:#a98760}
+.bb-sidebar a:hover,.bb-sidebar a.active{background:#ffffff13!important;border-color:#ffffff18!important;color:#fff!important}
+.bb-sidebar a.active:before{background:#e0b77f;box-shadow:0 0 0 4px #bd946122}
+.bb-sidebar a[href="logout.php"]{margin-top:auto!important;color:#f2c5b9!important}
+.admin-wrap,.orders-wrap,.cc-admin,.ct-wrap,.wrap{width:auto!important;max-width:1440px!important;margin:0 0 0 248px!important;padding:30px clamp(16px,3vw,42px) 55px!important;background:transparent!important;border:0!important}
+.admin-head,.orders-head,.cc-head,.ct-head,.bb-admin-dashboard .wrap>header{background:var(--bb-paper)!important;border:1px solid var(--bb-line)!important;border-radius:18px!important;padding:22px 25px!important;box-shadow:0 10px 28px #3e2b1b0a}
+.admin-head h1,.orders-head h1,.cc-head h1,.ct-head h1{color:var(--bb-ink)!important;font:600 clamp(28px,3vw,39px) Georgia,serif!important}
+.admin-quick-links:not(.bb-sidebar),.orders-nav:not(.bb-sidebar),.cc-nav:not(.bb-sidebar),.ct-nav:not(.bb-sidebar){display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.admin-quick-links:not(.bb-sidebar) a,.orders-nav:not(.bb-sidebar) a,.cc-nav:not(.bb-sidebar) a,.ct-nav:not(.bb-sidebar) a{border:1px solid var(--bb-line)!important;background:var(--bb-paper)!important;color:var(--bb-brown)!important;border-radius:999px!important;padding:9px 14px!important;font-size:11px!important}
+.admin-quick-links:not(.bb-sidebar) a.active,.orders-nav:not(.bb-sidebar) a.active,.cc-nav:not(.bb-sidebar) a.active,.ct-nav:not(.bb-sidebar) a.active{background:var(--bb-brown)!important;color:#fff!important}
+.admin-card,.order-stat,.order-card,.cc-stat,.cc-order,.ct-card,.review-admin-card,.panel,.report-card,.stat,.action{background:var(--bb-paper)!important;border:1px solid var(--bb-line)!important;border-radius:15px!important;box-shadow:0 8px 24px #3e2b1b08!important}
+.btn,.add,.ct-btn,.order-actions button,.cc-actions button{background:var(--bb-brown)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:11px 17px!important;font-weight:700!important}
+input,select,textarea{border-radius:9px!important;border:1px solid #e4d7c9!important;max-width:100%}
+th{background:#f4ece2!important;color:#765e4b!important}td,th{border-bottom:1px solid #eee4d9!important}
+.bb-admin-dashboard .actions{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
+.bb-admin-dashboard .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:900px){.bb-sidebar{position:sticky!important;inset:auto!important;width:100%!important;height:auto!important;flex-direction:row!important;align-items:center!important;gap:5px!important;padding:10px!important;overflow-x:auto!important;overflow-y:hidden!important;box-shadow:0 5px 20px #2d1d141c}.bb-sidebar:before{font-size:12px;flex:0 0 auto;padding:0 10px}.bb-sidebar:after{display:none}.bb-sidebar a{flex:0 0 auto!important;padding:10px 11px!important;font-size:10px!important}.bb-sidebar a[href="logout.php"]{margin-top:0!important}.admin-wrap,.orders-wrap,.cc-admin,.ct-wrap,.wrap{margin:0!important;padding:16px 13px 38px!important}.bb-admin-dashboard .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){.admin-head,.orders-head,.cc-head,.ct-head,.bb-admin-dashboard .wrap>header{padding:17px!important}.admin-head h1,.orders-head h1,.cc-head h1,.ct-head h1{font-size:27px!important}.bb-admin-dashboard .actions{grid-template-columns:1fr 1fr!important;gap:9px!important}.bb-admin-dashboard .action{padding:14px!important}}
