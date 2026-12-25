@@ -59,6 +59,10 @@ if (mb_strlen($cakeName) > 60 || mb_strlen($design) > 600 || mb_strlen($extra) >
 
 $photoPath = '';
 $absolutePhotoPath = '';
+$hasReferenceUpload = isset($_FILES['reference_photo']) && (int)($_FILES['reference_photo']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+if ($template === 'Customer Uploaded Design' && !$hasReferenceUpload) {
+  cc_respond(422, ['success' => false, 'message' => 'Please upload your own cake design picture.']);
+}
 if (isset($_FILES['reference_photo']) && (int)($_FILES['reference_photo']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
   $fileError = (int)($_FILES['reference_photo']['error'] ?? UPLOAD_ERR_NO_FILE);
   if ($fileError !== UPLOAD_ERR_OK) {
