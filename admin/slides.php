@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $slides = $pdo->query('SELECT * FROM menu_slides ORDER BY sort_order ASC,id ASC')->fetchAll();
 ?><!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manage Homepage Slider | Bakebar Cafe</title><link rel="stylesheet" href="../assets/style.css?v=20261213"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manage Homepage Slider | Bakebar Cafe</title><link rel="stylesheet" href="../assets/style.css?v=20261225-premium"></head>
 <body class="admin-bg"><main class="admin-wrap">
 <header class="admin-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h1>Homepage slider</h1><p>Manage the menu pictures shown above your website menu.</p></div><a class="text-link" href="index.php">← Admin dashboard</a></header>
 <nav class="admin-quick-links"><a href="index.php">Dashboard</a><a href="products.php">Products</a><a href="categories.php">Categories</a><a href="slides.php">Slider</a></nav>
