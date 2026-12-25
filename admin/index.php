@@ -48,12 +48,31 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 .report-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin:18px 0}.report-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.report-card h3{margin:0 0 5px;font-size:15px}.report-card p{margin:0;color:var(--muted);font-size:11px}.report-total{font-size:27px!important;font-weight:800;color:var(--brown)!important;margin:12px 0!important}.sales-bars{display:flex;align-items:end;gap:12px;height:120px;margin-top:18px;border-bottom:1px solid var(--line)}.sales-month{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px}.sales-month i{display:block;width:30px;min-height:3px;background:linear-gradient(180deg,#d8b17f,#714633);border-radius:6px 6px 0 0}.sales-month small,.sales-month b{font-size:10px;color:var(--muted)}.recent-table{width:100%;border-collapse:collapse}.recent-table td,.recent-table th{padding:11px 8px;border-bottom:1px solid #f0e9e2;text-align:left;font-size:11px}.recent-table th{color:var(--muted);background:#fdfbf8}.status.preparing{background:#e8effa;color:#355d91}.status.ready{background:#e7f3e9;color:#356b42}@media(max-width:650px){.report-grid{grid-template-columns:1fr}.recent-table{min-width:560px}}.note{font-size:11px;color:var(--muted);text-align:center;margin-top:25px}
 @media(max-width:900px){.actions{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.wrap{padding:14px 12px 35px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:14px;min-height:100px}.stat strong{font-size:25px}header{padding:14px}.brand h1{font-size:15px}.logo{width:40px;height:40px}.intro h2{font-size:22px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.actions{grid-template-columns:1fr}.panel-head{padding:15px}.add{padding:9px 11px}}
+
+/* Premium dashboard polish */
+:root{--ink:#2b1d16;--muted:#79685d;--cream:#faf6ef;--white:#fffdf9;--line:#eadfd2;--brown:#563725;--gold:#c49a61;--green:#287348}
+body{background:radial-gradient(circle at 12% 0%,#f8f0e6 0,#f4ece2 48%,#eee4d9 100%);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+.wrap{max-width:1240px;padding-top:30px}
+header{padding:18px 24px;border-radius:20px;background:rgba(255,253,249,.96);box-shadow:0 12px 34px rgba(54,34,21,.07);border-color:#e8dbcd}
+.logo{object-fit:contain;background:#fff;border:1px solid #ead7b8;border-radius:50%;padding:3px}
+.brand h1{letter-spacing:1.4px;color:#352117}.brand p{color:#a77b45}
+.logout,.add{border-radius:999px;background:linear-gradient(135deg,#694832,#4d3021);box-shadow:0 6px 16px rgba(75,47,31,.13)}
+.intro{margin:28px 2px 20px}.intro h2{font:600 34px 'Playfair Display',Georgia,serif;color:#352117}
+.stat,.panel,.report-card,.action{border-radius:17px;border-color:#eadfd2;background:#fffdf9;box-shadow:0 7px 22px rgba(54,34,21,.045)}
+.stat{transition:transform .2s,box-shadow .2s}.stat:hover,.action:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(54,34,21,.09)}
+.stat strong,.report-total{color:#65432f}
+.panel-head{background:#fffaf3}.panel-head h3,.report-card h3{color:#352117}
+.action .symbol{border-radius:13px;background:#f3e8da;color:#704c38}
+.action b{color:#8e653e}
+.sales-month i{background:linear-gradient(180deg,#d8b17f,#563725)}
+@media(max-width:650px){.wrap{padding-top:14px}.intro h2{font-size:28px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="brand"><div class="logo">B</div><div><h1>BAKEBAR CAFE</h1><p>ADMIN MANAGEMENT</p></div></div>
+  <div class="brand"><img src="../assets/bakebar-logo.jpg" alt="Bakebar Cafe logo" class="logo"><div><h1>BAKEBAR CAFE</h1><p>ADMIN MANAGEMENT</p></div></div>
   <a class="logout" href="logout.php">Log out</a>
 </header>
 <section class="intro"><h2>Dashboard</h2><p>Welcome back, <?=$adminName?>. Here is your cafe at a glance.</p></section>
