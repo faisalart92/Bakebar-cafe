@@ -1,0 +1,9 @@
+# Private hosting configuration — never commit credentials
+/config.local.php
+
+# Customer-uploaded custom cake reference photos
+/uploads/custom-cakes/*
+!/uploads/custom-cakes/.htaccess
+
+# Local upload archives
+/uploads.zip
