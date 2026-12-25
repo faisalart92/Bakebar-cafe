@@ -37,7 +37,7 @@ try {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Read and share customer reviews for Bakebar Cafe in Lalamusa.">
 <title>Customer Reviews | Bakebar Cafe</title>
-<link rel="stylesheet" href="assets/style.css?v=20261218-speed1">
+<link rel="stylesheet" href="assets/style.css?v=20261225-premium">
 <style>
 body{margin:0;background:#fffaf5;color:#30221c;font-family:Arial,sans-serif}
 .review-page{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
