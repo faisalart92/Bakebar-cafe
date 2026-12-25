@@ -246,3 +246,166 @@ footer{background:#fffefa;padding-top:23px;padding-bottom:23px}
   .top>.nav-cta{padding:10px 12px;font-size:10px}
   .top>nav{gap:20px}
 }
+
+
+/* =========================================================
+   BAKEBAR CAFE — PREMIUM BRAND SYSTEM
+   Shared polish for storefront, customer pages and admin.
+   Preserves existing layouts, forms and functionality.
+   ========================================================= */
+:root{
+ --ink:#2b1d16;--muted:#79685d;--cream:#faf6ef;--paper:#fffdf9;
+ --brown:#563725;--brown-deep:#352117;--gold:#c49a61;--gold-soft:#ead7b8;
+ --line:#eadfd2;--success:#287348;--shadow:0 16px 44px rgba(54,34,21,.08);
+ --radius:18px;
+}
+html{scroll-padding-top:100px}
+body{color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+::selection{background:#ead7b8;color:#352117}
+a{transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+.top{
+ min-height:82px;height:auto;padding:12px clamp(16px,5vw,76px);
+ background:rgba(255,253,249,.96);border-bottom:1px solid rgba(196,154,97,.24);
+ box-shadow:0 5px 24px rgba(54,34,21,.035);backdrop-filter:blur(14px)
+}
+.brand{gap:12px;color:var(--brown-deep);font-size:14px;letter-spacing:2.2px}
+.brand-logo{background:#fff;border:1px solid var(--gold-soft);padding:2px}
+.top nav{align-items:center;gap:clamp(14px,2.4vw,34px)}
+.top nav a{position:relative;padding:9px 0;font-weight:600}
+.top nav a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--gold);transition:right .2s}
+.top nav a:hover:after{right:0}
+.nav-cta,.btn{
+ border:1px solid var(--brown);border-radius:999px;background:linear-gradient(135deg,#694832,#4d3021);
+ color:#fff;padding:13px 21px;font-weight:700;letter-spacing:.25px;
+ box-shadow:0 7px 18px rgba(75,47,31,.13);transition:transform .2s,box-shadow .2s,background .2s
+}
+.nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 11px 24px rgba(75,47,31,.19);background:var(--brown-deep)}
+.hero{max-width:1420px;padding-top:clamp(48px,7vw,92px);padding-bottom:clamp(48px,7vw,92px)}
+.hero h1,.intro h2,.section-head h2,.banner h2,.contact h2{letter-spacing:-1.4px}
+.hero h1{color:var(--brown-deep)}
+.hero-photo{border-radius:4px 90px 4px 4px;overflow:visible}
+.hero-photo img{border-radius:4px 90px 4px 4px;box-shadow:var(--shadow)}
+.photo-tag{box-shadow:0 12px 32px rgba(54,34,21,.12);border-left:3px solid var(--gold);border-radius:2px}
+.eyebrow{letter-spacing:2.8px;color:#a77b45}
+.lead,.hero-note{color:var(--muted)}
+.intro{background:linear-gradient(135deg,#f1e7da,#f9f3eb);position:relative}
+.intro h2 em,.section-head h2 em{color:#9b7045}
+.menu-section{padding-top:clamp(55px,7vw,92px);padding-bottom:clamp(55px,7vw,92px)}
+.section-head{gap:24px}
+.section-head>p{max-width:360px;line-height:1.8}
+.filters{margin:28px 0 32px}
+.filter{border-radius:999px;border-color:#dfcfbd;background:rgba(255,253,249,.72);padding:10px 19px;font-weight:600}
+.filter.active,.filter:hover{background:var(--brown);border-color:var(--brown);box-shadow:0 5px 14px rgba(86,55,37,.14)}
+.products{gap:clamp(13px,2vw,24px)}
+.product{
+ overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--paper);
+ box-shadow:0 5px 18px rgba(54,34,21,.035);transition:transform .25s,box-shadow .25s,border-color .25s
+}
+.product:hover{transform:translateY(-5px);box-shadow:0 17px 38px rgba(54,34,21,.11);border-color:#d8c1a4}
+.product-img{height:clamp(180px,22vw,255px);background:#f0e7dc}
+.product-img img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.product:hover .product-img img{transform:scale(1.055)}
+.product-info{padding:20px 21px 19px}
+.product-info>span{font-weight:700;color:#a77b45}
+.product-info h3{color:var(--brown-deep);font-size:23px}
+.product-info p{font-size:12px;line-height:1.8}
+.product-bottom{gap:10px;border-color:#eee5da}
+.product-bottom b{color:var(--brown);font-size:13px}
+.product-bottom a{font-weight:800}
+.product-bottom a:hover{color:#a77b45}
+.product-bottom .add-to-cart{border-radius:999px;background:var(--brown);padding:10px 15px}
+.product-bottom .add-to-cart:hover{background:var(--brown-deep)}
+.banner{background:radial-gradient(circle at 50% 0%,#76543c 0,#503729 48%,#382419 100%);position:relative;overflow:hidden}
+.banner h2{color:#fffaf3}
+.banner .btn.light{border:1px solid #e6c59e;box-shadow:none}
+.contact{background:#f3eadf}
+.contact-details{line-height:2}
+footer{background:#fffdf9;padding:28px clamp(18px,7vw,100px);border-top:1px solid var(--line)}
+.whatsapp,.tiktok-btn{box-shadow:0 8px 25px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.whatsapp:hover,.tiktok-btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.menu-slider{border:1px solid rgba(196,154,97,.32);box-shadow:0 18px 45px rgba(54,34,21,.13)}
+.customer-reviews{background:linear-gradient(180deg,#f6eee5,#fbf7f1)}
+.review-card,.review-form-card{border-radius:17px;box-shadow:0 8px 24px rgba(54,34,21,.045)}
+.review-card:hover{box-shadow:var(--shadow)}
+/* Customer-facing secondary pages */
+.faq-page,.review-page{color:var(--ink)}
+.faq-heading h1,.review-page h2{font-family:'Playfair Display',serif;color:var(--brown-deep);letter-spacing:-.7px}
+.faq-list{gap:13px}
+.faq-list details{border-radius:15px;box-shadow:0 5px 18px rgba(54,34,21,.035);transition:border-color .2s,box-shadow .2s}
+.faq-list details[open]{border-color:#d7bd9b;box-shadow:var(--shadow)}
+.faq-list summary{color:var(--brown-deep)}
+.faq-contact a{border-radius:999px;box-shadow:0 7px 18px rgba(35,123,72,.16)}
+.track-card{border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,4vw,32px)}
+.track-card h1{font:600 clamp(30px,5vw,42px)/1.15 'Playfair Display',serif;color:var(--brown-deep)}
+.track-form input,.review-form-card input,.review-form-card select,.review-form-card textarea{
+ border-radius:11px;border-color:#dfd0c2;transition:border-color .2s,box-shadow .2s
+}
+.track-form input:focus,.review-form-card input:focus,.review-form-card select:focus,.review-form-card textarea:focus{
+ outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,154,97,.16)
+}
+.track-form button{border-radius:999px;background:var(--brown);box-shadow:0 7px 18px rgba(86,55,37,.14)}
+.track-form button:hover{background:var(--brown-deep)}
+/* Admin panel: matching premium brand with clearer navigation */
+.admin-bg{background:radial-gradient(circle at 10% 0%,#f8f0e6 0,#f2e9df 48%,#eee4d9 100%)}
+.admin-wrap{max-width:1220px;border:0;background:transparent;padding:0;box-shadow:none}
+.admin-head{border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#fffefa,#f5eadc);box-shadow:var(--shadow);padding:28px 32px}
+.admin-head h1,.admin-card h1{font-family:'Playfair Display',serif;color:var(--brown-deep)}
+.admin-quick-links a{border-radius:999px;padding:11px 16px;box-shadow:0 3px 10px rgba(54,34,21,.035);transition:all .2s}
+.admin-quick-links a:hover,.admin-quick-links a:focus{background:var(--brown);color:#fff;border-color:var(--brown);transform:translateY(-1px)}
+.admin-wrap>.admin-card,.admin-card{
+ border-radius:18px;border-color:var(--line);background:var(--paper);box-shadow:0 9px 28px rgba(54,34,21,.055)
+}
+.admin-card h2{color:var(--brown-deep)}
+.admin-card input,.admin-card select,.admin-card textarea{
+ border-radius:10px;border-color:#e3d5c7;padding:13px 14px
+}
+.admin-card input:focus,.admin-card select:focus,.admin-card textarea:focus{
+ outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,154,97,.15)
+}
+.admin-card .btn{border-radius:999px}
+.admin-wrap table{border-collapse:separate;border-spacing:0 5px}
+.admin-wrap th{background:#f4ebdf}
+.admin-wrap td{background:#fffdf9}
+.admin-wrap tr td:first-child{border-radius:9px 0 0 9px}
+.admin-wrap tr td:last-child{border-radius:0 9px 9px 0}
+.admin-wrap tr:hover td{background:#fbf4eb}
+.admin-login-card{border:1px solid var(--line);background:rgba(255,253,249,.97)}
+/* Consistent rounded controls for custom cake and order management pages */
+input,select,textarea{accent-color:var(--brown)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(196,154,97,.55);outline-offset:3px}
+@media(max-width:800px){
+ .top{padding:13px 16px}
+ .top nav{gap:20px}
+ .hero-photo{border-radius:4px 55px 4px 4px}
+ .hero-photo img{border-radius:4px 55px 4px 4px}
+ .section-head{gap:8px}
+}
+@media(max-width:600px){
+ .top{gap:10px}
+ .top nav{justify-content:flex-start;overflow-x:auto;white-space:nowrap;padding:2px 1px 5px;scrollbar-width:none}
+ .top nav::-webkit-scrollbar{display:none}
+ .nav-cta{border-radius:999px}
+ .hero{padding-top:38px;padding-bottom:42px}
+ .hero-photo{height:320px;margin-left:10px}
+ .intro{padding:55px 18px}
+ .menu-section{padding:52px 16px}
+ .products{gap:13px}
+ .product{border-radius:14px}
+ .product-img{height:205px}
+ .product-info{padding:15px}
+ .product-info h3{font-size:20px}
+ .section-head h2{font-size:38px}
+ .contact{padding:48px 20px}
+ footer{padding:22px 18px}
+ .admin-wrap{padding:0}
+ .admin-head{padding:20px 17px;border-radius:17px}
+ .admin-quick-links{gap:7px}
+ .admin-quick-links a{padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
