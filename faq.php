@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Frequently asked questions about Bakebar Cafe in Lalamusa, ordering, menu and opening hours.">
 <title>FAQs | Bakebar Cafe</title>
-<link rel="stylesheet" href="assets/style.css?v=20261218-speed1">
+<link rel="stylesheet" href="assets/style.css?v=20261225-premium">
 <style>
 body{margin:0;background:#fffaf5;color:#30221c;font-family:Arial,sans-serif}
 .faq-page{max-width:900px;margin:0 auto;padding:32px 18px 60px}
