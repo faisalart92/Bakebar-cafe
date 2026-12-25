@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST' && admin_csrf_valid()) {
 $categories=$pdo->query('SELECT * FROM categories ORDER BY name')->fetchAll();
 $edit=null; if(isset($_GET['edit'])) { $st=$pdo->prepare('SELECT * FROM products WHERE id=?'); $st->execute([(int)$_GET['edit']]); $edit=$st->fetch(); }
 $products=$pdo->query('SELECT * FROM products ORDER BY id DESC')->fetchAll();
-?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products | Bakebar Admin</title><link rel="stylesheet" href="../assets/style.css?v=20261213"></head><body class="admin-bg"><main class="admin-wrap">
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products | Bakebar Admin</title><link rel="stylesheet" href="../assets/style.css?v=20261225-premium"></head><body class="admin-bg"><main class="admin-wrap">
 <header class="admin-head"><div><p class="eyebrow">BAKEBAR CAFE</p><h1>Products</h1><p>Add, edit, hide and manage menu prices.</p></div><a class="text-link" href="logout.php">Log out ↗</a></header>
 <nav class="admin-quick-links"><a href="index.php">Dashboard</a><a href="products.php">Products</a><a href="categories.php">Categories</a><a href="slides.php">Slider</a></nav>
 <?php if($msg):?><p class="success"><?=htmlspecialchars($msg)?></p><?php endif;?><?php if($error):?><p class="error"><?=htmlspecialchars($error)?></p><?php endif;?>
